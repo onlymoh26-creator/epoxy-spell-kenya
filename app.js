@@ -1,3 +1,4 @@
+
 "use strict";
 
 /* MOBILE NAVIGATION */
@@ -77,6 +78,7 @@ if (heroSlides.length > 1) {
 }
 
 /* GALLERY PAGE */
+/* Only three categories, displayed in the requested order. */
 const galleryCategories = [
   {
     id: "residentialGallery",
@@ -84,19 +86,14 @@ const galleryCategories = [
     prefix: "residential"
   },
   {
-    id: "commercialGallery",
-    title: "Commercial Epoxy Flooring",
-    prefix: "commercial"
-  },
-  {
-    id: "industrialGallery",
-    title: "Industrial Epoxy Flooring",
-    prefix: "industrial"
-  },
-  {
     id: "metallicGallery",
     title: "Metallic & Decorative Epoxy",
     prefix: "metallic"
+  },
+  {
+    id: "commercialGallery",
+    title: "Commercial Epoxy Flooring",
+    prefix: "commercial"
   }
 ];
 
