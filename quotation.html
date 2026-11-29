@@ -18,89 +18,141 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    /* INVOICE HEADER LAYOUT */
-    .invoice-document .invoice-top {
+    /* FIXED PROFORMA INVOICE HEADER */
+
+    .quotation-invoice .invoice-top {
       display: block !important;
       width: 100% !important;
-      margin-bottom: 24px;
+      margin: 0 0 22px !important;
+      padding: 0 !important;
     }
 
-    .invoice-document .invoice-business-row {
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 12px !important;
+    .quotation-invoice .invoice-business-table {
       width: 100% !important;
-      min-width: 0;
-    }
-
-    .invoice-document .invoice-logo {
-      display: block !important;
-      width: 110px !important;
-      min-width: 110px !important;
-      max-width: 110px !important;
-      height: 80px !important;
-      max-height: 80px !important;
-      object-fit: contain !important;
-      object-position: left center !important;
-      flex: 0 0 110px !important;
+      table-layout: fixed !important;
+      border-collapse: collapse !important;
+      border: 0 !important;
       margin: 0 !important;
     }
 
-    .invoice-document .invoice-business-details {
-      flex: 1 1 auto !important;
-      min-width: 0 !important;
+    .quotation-invoice .invoice-business-table td {
+      padding: 0 !important;
+      border: 0 !important;
+      vertical-align: middle !important;
+    }
+
+    .quotation-invoice .invoice-logo-cell {
+      width: 112px !important;
+      min-width: 112px !important;
+      max-width: 112px !important;
+      text-align: left !important;
+    }
+
+    .quotation-invoice img.invoice-logo {
+      display: block !important;
+      width: 100px !important;
+      min-width: 100px !important;
+      max-width: 100px !important;
+      height: 75px !important;
+      min-height: 75px !important;
+      max-height: 75px !important;
+      object-fit: contain !important;
+      object-position: left center !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .quotation-invoice .invoice-details-cell {
       text-align: right !important;
-      margin-left: auto !important;
+      overflow-wrap: break-word !important;
     }
 
-    .invoice-document .invoice-business-details h2 {
-      margin: 0 0 7px !important;
-      font-family: "Montserrat", sans-serif;
+    .quotation-invoice .invoice-business-details {
+      width: 100% !important;
+      text-align: right !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .quotation-invoice .invoice-business-details h2 {
+      margin: 0 0 6px !important;
+      padding: 0 !important;
+      font-family: "Montserrat", sans-serif !important;
       font-size: 15px !important;
-      line-height: 1.3;
-      font-weight: 800;
-      color: #262626;
+      font-weight: 800 !important;
+      line-height: 1.35 !important;
+      color: #262626 !important;
     }
 
-    .invoice-document .invoice-business-details p {
-      margin: 4px 0 !important;
-      font-size: 11px !important;
-      line-height: 1.5;
-      color: #555;
+    .quotation-invoice .invoice-business-details p {
+      margin: 3px 0 !important;
+      padding: 0 !important;
+      font-family: "Inter", sans-serif !important;
+      font-size: 10px !important;
+      line-height: 1.5 !important;
+      color: #555 !important;
     }
 
-    .invoice-document .invoice-title {
-      display: block;
+    .quotation-invoice .invoice-title {
+      display: block !important;
       margin: 20px 0 0 !important;
-      font-family: "Montserrat", sans-serif;
+      padding: 0 !important;
+      font-family: "Montserrat", sans-serif !important;
       font-size: 24px !important;
-      font-weight: 800;
-      line-height: 1.3;
-      color: #262626;
-      text-align: left;
+      font-weight: 800 !important;
+      line-height: 1.3 !important;
+      color: #262626 !important;
+      text-align: left !important;
     }
 
-    .invoice-document .invoice-terms {
-      margin: 25px 0 18px;
-      padding: 17px;
-      background: #f8f7f4;
-      border-left: 3px solid #b99243;
+    .quotation-invoice .invoice-terms {
+      margin: 25px 0 18px !important;
+      padding: 17px !important;
+      background: #f8f7f4 !important;
+      border-left: 3px solid #b99243 !important;
     }
 
-    .invoice-document .invoice-terms h3 {
-      margin: 0 0 9px;
-      font-family: "Montserrat", sans-serif;
-      font-size: 12px;
-      font-weight: 800;
+    .quotation-invoice .invoice-terms h3 {
+      margin: 0 0 9px !important;
+      font-family: "Montserrat", sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
     }
 
-    .invoice-document .invoice-terms p {
-      margin: 0;
-      color: #262626;
-      font-size: 11px;
-      line-height: 1.8;
+    .quotation-invoice .invoice-terms p {
+      margin: 0 !important;
+      color: #262626 !important;
+      font-size: 11px !important;
+      line-height: 1.8 !important;
+    }
+
+    @media screen and (max-width: 380px) {
+      .quotation-invoice .invoice-logo-cell {
+        width: 92px !important;
+        min-width: 92px !important;
+        max-width: 92px !important;
+      }
+
+      .quotation-invoice img.invoice-logo {
+        width: 84px !important;
+        min-width: 84px !important;
+        max-width: 84px !important;
+        height: 68px !important;
+        min-height: 68px !important;
+        max-height: 68px !important;
+      }
+
+      .quotation-invoice .invoice-business-details h2 {
+        font-size: 12px !important;
+      }
+
+      .quotation-invoice .invoice-business-details p {
+        font-size: 9px !important;
+      }
+
+      .quotation-invoice .invoice-title {
+        font-size: 21px !important;
+      }
     }
 
     @media print {
@@ -108,35 +160,23 @@
         display: none !important;
       }
 
-      .invoice-document .invoice-business-row {
-        display: flex !important;
-        flex-direction: row !important;
+      .quotation-invoice .invoice-business-table {
+        display: table !important;
+        width: 100% !important;
+        table-layout: fixed !important;
       }
 
-      .invoice-document .invoice-logo {
-        width: 110px !important;
-        min-width: 110px !important;
-        max-width: 110px !important;
-        height: 80px !important;
-        object-fit: contain !important;
-      }
-    }
-
-    @media screen and (max-width: 380px) {
-      .invoice-document .invoice-logo {
-        width: 90px !important;
-        min-width: 90px !important;
-        max-width: 90px !important;
-        height: 70px !important;
-        flex-basis: 90px !important;
+      .quotation-invoice img.invoice-logo {
+        width: 100px !important;
+        min-width: 100px !important;
+        max-width: 100px !important;
+        height: 75px !important;
+        min-height: 75px !important;
+        max-height: 75px !important;
       }
 
-      .invoice-document .invoice-business-details h2 {
-        font-size: 12px !important;
-      }
-
-      .invoice-document .invoice-business-details p {
-        font-size: 10px !important;
+      .quotation-invoice .quotation-invoice-actions {
+        display: none !important;
       }
     }
   </style>
@@ -171,7 +211,6 @@
     </div>
   </header>
 
-
   <!-- PAGE INTRODUCTION -->
 
   <section class="page-hero">
@@ -185,7 +224,6 @@
       proforma invoice.
     </p>
   </section>
-
 
   <!-- QUOTATION FORM AND CALCULATOR -->
 
@@ -201,31 +239,13 @@
         <form id="quotationForm">
 
           <label for="customerName">Full Name *</label>
-          <input
-            type="text"
-            id="customerName"
-            name="customerName"
-            placeholder="Enter your full name"
-            required
-          >
+          <input type="text" id="customerName" name="customerName" placeholder="Enter your full name" required>
 
           <label for="customerPhone">Contact Number *</label>
-          <input
-            type="tel"
-            id="customerPhone"
-            name="customerPhone"
-            placeholder="e.g. 07XXXXXXXX"
-            required
-          >
+          <input type="tel" id="customerPhone" name="customerPhone" placeholder="e.g. 07XXXXXXXX" required>
 
           <label for="siteLocation">Project / Site Location *</label>
-          <input
-            type="text"
-            id="siteLocation"
-            name="siteLocation"
-            placeholder="Enter town, estate or site location"
-            required
-          >
+          <input type="text" id="siteLocation" name="siteLocation" placeholder="Enter town, estate or site location" required>
 
           <label for="floorCategory">Flooring Category *</label>
           <select id="floorCategory" name="floorCategory" required>
@@ -236,15 +256,7 @@
           </select>
 
           <label for="floorArea">Floor Area (Square Metres) *</label>
-          <input
-            type="number"
-            id="floorArea"
-            name="floorArea"
-            min="0.01"
-            step="0.01"
-            placeholder="e.g. 25"
-            required
-          >
+          <input type="number" id="floorArea" name="floorArea" min="0.01" step="0.01" placeholder="e.g. 25" required>
 
           <p class="quotation-note">
             Materials and installation are calculated in complete
@@ -275,7 +287,6 @@
         </form>
 
       </section>
-
 
       <!-- LIVE COST SUMMARY -->
 
@@ -339,43 +350,45 @@
 
     </div>
 
-
     <!-- GENERATED PROFORMA INVOICE -->
 
     <section class="quotation-invoice invoice-document" id="quotationInvoice" hidden>
 
-      <!-- INVOICE HEADER: LOGO LEFT, DETAILS RIGHT -->
+      <!-- LOGO LEFT, COMPANY DETAILS RIGHT -->
 
       <div class="invoice-top">
 
-        <div class="invoice-business-row">
+        <table class="invoice-business-table">
+          <tbody>
+            <tr>
+              <td class="invoice-logo-cell">
+                <img
+                  src="images/epoxy-logo.png"
+                  alt="Epoxy Spell Kenya Logo"
+                  class="invoice-logo"
+                  width="100"
+                  height="75"
+                >
+              </td>
 
-          <img
-            src="images/epoxy-logo.png"
-            alt="Epoxy Spell Kenya Logo"
-            class="invoice-logo"
-            width="110"
-            height="80"
-            style="width:110px;max-width:110px;height:80px;object-fit:contain;display:block;flex:0 0 110px;"
-          >
-
-          <div class="invoice-business-details">
-            <h2>EPOXY SPELL KENYA</h2>
-            <p>WhatsApp: 0734055529</p>
-            <p>Kenya & East Africa</p>
-          </div>
-
-        </div>
+              <td class="invoice-details-cell">
+                <div class="invoice-business-details">
+                  <h2>EPOXY SPELL KENYA</h2>
+                  <p>WhatsApp: 0734055529</p>
+                  <p>Kenya & East Africa</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
 
         <h2 class="invoice-title">PROFORMA INVOICE</h2>
 
       </div>
 
-
       <!-- INVOICE REFERENCE AND DATE -->
 
       <div class="invoice-meta">
-
         <div>
           <small>INVOICE REFERENCE</small>
           <strong id="invoiceReference">-</strong>
@@ -385,9 +398,7 @@
           <small>DATE</small>
           <strong id="invoiceDate">-</strong>
         </div>
-
       </div>
-
 
       <!-- CLIENT DETAILS -->
 
@@ -400,13 +411,10 @@
       <p><strong>Floor Area:</strong> <span id="invoiceArea">-</span></p>
       <p><strong>Coverage Supplied:</strong> <span id="invoiceCoverage">-</span></p>
 
-
       <!-- INVOICE ITEMS -->
 
       <div class="invoice-table-wrap">
-
         <table class="invoice-table">
-
           <thead>
             <tr>
               <th>DESCRIPTION</th>
@@ -415,13 +423,9 @@
               <th>AMOUNT</th>
             </tr>
           </thead>
-
           <tbody id="invoiceItems"></tbody>
-
         </table>
-
       </div>
-
 
       <!-- GRAND TOTAL -->
 
@@ -430,21 +434,16 @@
         <strong id="invoiceTotal">KSh 0</strong>
       </div>
 
-
       <!-- TERMS AND CONDITIONS -->
 
       <div class="invoice-terms">
-
         <h3>TERMS & CONDITIONS</h3>
-
         <p>
           Clients are advised to confirm all payment details directly
           with our authorised agent through our official WhatsApp
           contact before making any payment.
         </p>
-
       </div>
-
 
       <!-- OFFICIAL CONTACT -->
 
@@ -453,11 +452,9 @@
         <a href="https://wa.me/254734055529">0734055529</a>
       </p>
 
-
       <!-- INVOICE ACTIONS -->
 
       <div class="quotation-invoice-actions">
-
         <button type="button" class="btn btn-gold" id="printQuotation">
           PRINT / SAVE PDF
         </button>
@@ -465,7 +462,6 @@
         <button type="button" class="btn btn-outline-dark" id="shareQuotation">
           SHARE VIA WHATSAPP
         </button>
-
       </div>
 
       <p class="quotation-status" id="quotationStatus" hidden></p>
@@ -474,11 +470,9 @@
 
   </main>
 
-
   <!-- FOOTER -->
 
   <footer class="site-footer">
-
     <div class="footer-inner">
 
       <div class="footer-brand">
@@ -491,13 +485,10 @@
       </p>
 
       <div class="footer-contact">
-
         <a href="tel:+254734055529">CALL: 0734055529</a>
-
         <a href="https://wa.me/254734055529" target="_blank" rel="noopener">
           WHATSAPP: 0734055529
         </a>
-
       </div>
 
       <div class="footer-links">
@@ -508,17 +499,12 @@
       </div>
 
       <div class="footer-bottom">
-
         <span>© <span id="currentYear"></span> Epoxy Spell Kenya</span>
-
         <span>All Rights Reserved</span>
-
       </div>
 
     </div>
-
   </footer>
-
 
   <!-- FLOATING WHATSAPP BUTTON -->
 
@@ -529,15 +515,10 @@
     rel="noopener"
     aria-label="Chat with Epoxy Spell Kenya on WhatsApp"
   >
-
     <svg viewBox="0 0 32 32" aria-hidden="true">
       <path d="M16.04 3C9.03 3 3.33 8.7 3.33 15.71c0 2.24.59 4.43 1.72 6.36L3 29l7.11-1.87a12.7 12.7 0 0 0 5.93 1.47h.01c7.01 0 12.71-5.7 12.71-12.71 0-3.4-1.32-6.6-3.73-9.01A12.63 12.63 0 0 0 16.04 3zm0 23.44h-.01a10.7 10.7 0 0 1-5.45-1.49l-.39-.23-4.22 1.11 1.13-4.11-.25-.42a10.66 10.66 0 0 1-1.64-5.59c0-5.9 4.8-10.7 10.71-10.7 2.86 0 5.55 1.11 7.57 3.14a10.63 10.63 0 0 1 3.14 7.57c0 5.9-4.8 10.72-10.59 10.72zm5.88-8.02c-.32-.16-1.88-.93-2.17-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.77-2.21-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.66 0 1.57 1.14 3.08 1.3 3.29.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.66.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z"/>
     </svg>
-
   </a>
-
-
-  <!-- JAVASCRIPT -->
 
   <script src="app.js"></script>
   <script src="quotation.js"></script>
