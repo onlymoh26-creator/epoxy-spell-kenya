@@ -105,11 +105,21 @@
       text-align: left !important;
     }
 
-    /* RED PAYMENT PENDING STAMP */
+    /* PAYMENT STAMP POSITIONED UNDER THE TOTAL AMOUNT */
+
+    .quotation-invoice .invoice-payment-status {
+      display: flex !important;
+      justify-content: flex-end !important;
+      align-items: flex-start !important;
+      width: 100% !important;
+      margin: 8px 0 18px !important;
+      padding: 0 !important;
+      text-align: right !important;
+    }
 
     .quotation-invoice .payment-pending-stamp {
       display: inline-block !important;
-      margin: 18px 0 12px 4px !important;
+      margin: 0 !important;
       padding: 9px 18px !important;
       border: 3px solid #c62828 !important;
       border-radius: 5px !important;
@@ -203,6 +213,11 @@
 
       .quotation-invoice .quotation-invoice-actions {
         display: none !important;
+      }
+
+      .quotation-invoice .invoice-payment-status {
+        display: flex !important;
+        justify-content: flex-end !important;
       }
 
       .quotation-invoice .payment-pending-stamp {
@@ -468,10 +483,12 @@
         <strong id="invoiceTotal">KSh 0</strong>
       </div>
 
-      <!-- PAYMENT STATUS STAMP: BELOW GRAND TOTAL -->
+      <!-- PAYMENT STAMP DIRECTLY BELOW THE AMOUNT, RIGHT-ALIGNED -->
 
-      <div class="payment-pending-stamp">
-        PAYMENT PENDING
+      <div class="invoice-payment-status">
+        <div class="payment-pending-stamp">
+          PAYMENT PENDING
+        </div>
       </div>
 
       <!-- TERMS AND CONDITIONS -->
