@@ -1,0 +1,287 @@
+/* SHOP AND STORE INVOICE ADDITIONS
+   Loaded after styles.css. Existing site and flooring quotation styles remain intact. */
+
+.shop-hero { background: #faf9f6; }
+.shop-toolbar { align-items: center; }
+.shop-toolbar p { margin: 0; }
+.shop-nav-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 20px;
+  color: #171717;
+  background: var(--gold);
+  font-size: 9px;
+}
+.shop-cart-shortcut { white-space: nowrap; }
+.shop-category-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 8px 0 25px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.shop-category-heading h2 {
+  margin: 0;
+  font: 800 clamp(22px, 3vw, 30px) var(--heading);
+}
+.shop-category-heading p:not(.eyebrow) {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.shop-category-heading .eyebrow { margin-bottom: 8px; }
+.shop-category-card { display: block; color: var(--ink); transition: transform .2s ease, box-shadow .2s ease; }
+.shop-category-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.08); }
+.shop-card-image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #f4eddf, #e7e0d2);
+}
+.shop-card-image.image-not-uploaded {
+  object-fit: contain;
+  background: linear-gradient(135deg, #f6f2e9, #e8e0d0);
+}
+.shop-category-card .product-card-content { min-height: 190px; }
+.shop-category-card .product-card-content > p:not(.product-category) { min-height: 58px; }
+.shop-category-link {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--gold-dark);
+  font: 800 10px var(--heading);
+  letter-spacing: .8px;
+}
+.shop-product-card .product-card-content { min-height: 295px; }
+.shop-product-card .product-card-content > p:not(.product-category) { min-height: 44px; }
+.shop-product-pack {
+  margin: 7px 0 0 !important;
+  min-height: 0 !important;
+  color: #4e4e4e !important;
+  font-size: 11px !important;
+  font-weight: 700;
+}
+.shop-product-card .product-price { margin: 10px 0 15px; }
+.shop-product-card .btn { width: 100%; margin-top: auto; }
+.shop-product-card .btn-outline-dark { color: #4b3b1b; }
+.shop-delivery-note, .shop-form-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.shop-delivery-note { margin: 0 0 15px; }
+.shop-form-note { margin: 14px 0 0; }
+.shop-cart-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+.shop-cart-line-total { white-space: nowrap; }
+.shop-checkout-layout { grid-template-columns: .85fr 1.15fr; }
+.shop-checkout-layout .invoice-panel { min-width: 0; }
+.checkout-warning p { color: var(--muted); line-height: 1.7; }
+.checkout-warning .btn { margin-top: 12px; }
+.invoice-document.shop-invoice-document {
+  width: 100%;
+  padding: 28px;
+  color: #262626;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.shop-invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+.shop-invoice-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+.shop-invoice-logo {
+  width: 112px;
+  height: 82px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+.shop-invoice-brand .eyebrow { margin: 0 0 8px; }
+.shop-invoice-brand h2 {
+  margin: 0;
+  font: 800 21px var(--heading);
+  letter-spacing: .2px;
+}
+.shop-invoice-contact {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.shop-invoice-number {
+  min-width: 140px;
+  text-align: right;
+}
+.shop-invoice-number small,
+.shop-invoice-number strong { display: block; }
+.shop-invoice-number small {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font: 800 8px var(--heading);
+  letter-spacing: .8px;
+}
+.shop-invoice-number strong {
+  margin-bottom: 12px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.shop-invoice-rule {
+  height: 2px;
+  margin: 20px 0;
+  background: linear-gradient(90deg, var(--gold-dark), #e8d7ad, transparent);
+}
+.shop-invoice-customer h3,
+.shop-invoice-terms h3 {
+  margin: 0 0 9px;
+  font: 800 10px var(--heading);
+  letter-spacing: .8px;
+}
+.shop-invoice-customer p {
+  margin: 0;
+  color: #555;
+  font-size: 11px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.shop-invoice-table-wrap { margin-top: 22px; }
+.shop-invoice-table { font-size: 10px; }
+.shop-invoice-table th { font-size: 8px; letter-spacing: .3px; }
+.shop-invoice-table td { vertical-align: top; }
+.shop-invoice-table th:nth-child(n+2),
+.shop-invoice-table td:nth-child(n+2) { text-align: right; white-space: nowrap; }
+.shop-invoice-table th:first-child,
+.shop-invoice-table td:first-child { text-align: left; }
+.invoice-pack {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 9px;
+}
+.shop-invoice-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 15px;
+  padding: 17px 0;
+  border-top: 2px solid #262626;
+}
+.shop-invoice-total-label {
+  padding-top: 5px;
+  font: 800 11px var(--heading);
+  letter-spacing: .8px;
+}
+.shop-invoice-total-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+  text-align: right;
+}
+.shop-invoice-total-value > strong {
+  font: 800 23px var(--heading);
+  white-space: nowrap;
+}
+.payment-pending-stamp {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 2px solid #b52d2d;
+  color: #b52d2d;
+  font: 800 9px var(--heading);
+  letter-spacing: 1px;
+  transform: rotate(-2deg);
+  white-space: nowrap;
+}
+.shop-invoice-terms {
+  margin-top: 18px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+}
+.shop-invoice-terms p {
+  margin: 6px 0;
+  color: #555;
+  font-size: 9px;
+  line-height: 1.7;
+}
+.shop-invoice-thanks {
+  margin: 18px 0 0;
+  color: var(--gold-dark);
+  font: 700 10px var(--heading);
+  text-align: center;
+}
+.shop-invoice-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 24px;
+}
+.shop-invoice-actions .btn { width: 100%; padding: 0 10px; }
+
+@media (max-width: 760px) {
+  .shop-toolbar { align-items: flex-start; }
+  .shop-category-heading { align-items: flex-start; flex-direction: column; }
+  .shop-card-image { height: 145px; }
+  .shop-category-card .product-card-content { min-height: 205px; padding: 13px; }
+  .shop-category-card .product-card-content > p:not(.product-category) { min-height: 74px; font-size: 11px; }
+  .shop-product-card .product-card-content { min-height: 330px; padding: 12px; }
+  .shop-product-card .product-card-content > p:not(.product-category) { min-height: 66px; font-size: 11px; }
+  .shop-product-card .product-price { font-size: 14px; }
+  .shop-cart-row { grid-template-columns: 1fr; gap: 10px; }
+  .shop-cart-line-total { text-align: right; }
+  .shop-checkout-layout { grid-template-columns: 1fr; }
+  .shop-invoice-header { flex-direction: column; }
+  .shop-invoice-number { width: 100%; display: grid; grid-template-columns: 1fr 1fr; text-align: left; column-gap: 10px; }
+  .shop-invoice-number small:nth-of-type(2) { grid-column: 1; }
+  .shop-invoice-number strong:nth-of-type(2) { grid-column: 2; grid-row: 2; }
+  .shop-invoice-number strong { margin-bottom: 8px; }
+  .shop-invoice-logo { width: 82px; height: 68px; }
+  .invoice-document.shop-invoice-document { padding: 18px 12px; }
+  .shop-invoice-brand { gap: 9px; }
+  .shop-invoice-brand h2 { font-size: 17px; }
+  .shop-invoice-table { font-size: 9px; }
+  .shop-invoice-table th, .shop-invoice-table td { padding: 9px 4px; }
+  .shop-invoice-total-value > strong { font-size: 20px; }
+  .shop-invoice-actions { grid-template-columns: 1fr; }
+}
+
+/* Print only the generated Shop invoice. Flooring quotation print rules remain unchanged. */
+@media print {
+  body.shop-checkout-print * { visibility: hidden !important; }
+  body.shop-checkout-print .shop-invoice-document,
+  body.shop-checkout-print .shop-invoice-document * { visibility: visible !important; }
+  body.shop-checkout-print .shop-invoice-document {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 12mm !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  body.shop-checkout-print .no-print,
+  body.shop-checkout-print .site-header,
+  body.shop-checkout-print .site-footer,
+  body.shop-checkout-print .floating-whatsapp { display: none !important; }
+  body.shop-checkout-print .shop-invoice-table { font-size: 10pt; }
+  body.shop-checkout-print .shop-invoice-table th { font-size: 8pt; }
+  body.shop-checkout-print .shop-invoice-terms p { font-size: 8pt; }
+  body.shop-checkout-print .shop-invoice-contact,
+  body.shop-checkout-print .shop-invoice-customer p { font-size: 9pt; }
+}
