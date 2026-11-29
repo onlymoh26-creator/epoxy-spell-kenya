@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>Checkout &amp; Invoice | Epoxy Spell Kenya</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="site-header" id="top">
+
+  <div class="header-inner">
+
+    <a href="index.html" class="brand">
+
+      <img
+        src="images/epoxy-logo.png"
+        alt="Epoxy Spell Kenya logo"
+        class="brand-logo"
+        onerror="this.style.display='none'"
+      >
+
+      <span class="brand-name">
+        EPOXY <strong>SPELL</strong>
+        <small>KENYA</small>
+      </span>
+
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="mainNav"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="shop.html">Shop</a>
+    </nav>
+
+  </div>
+
+</header>
+
+<main>
+
+  <section class="page-hero">
+
+    <p class="eyebrow dark-eyebrow">
+      ORDER DETAILS
+    </p>
+
+    <h1>
+      Checkout &amp; <span class="gold-text">Invoice</span>
+    </h1>
+
+    <p>
+      Enter your details below. Review your invoice before
+      sending the order to Epoxy Spell Kenya on WhatsApp.
+    </p>
+
+  </section>
+
+  <section class="section">
+
+    <div class="checkout-layout">
+
+      <!-- CUSTOMER DETAILS FORM -->
+      <form class="checkout-form" id="checkoutForm">
+
+        <h2>Customer Details</h2>
+
+        <label for="customerName">
+          Full name *
+        </label>
+
+        <input
+          id="customerName"
+          name="name"
+          required
+          autocomplete="name"
+        >
+
+        <label for="customerPhone">
+          Phone number *
+        </label>
+
+        <input
+          id="customerPhone"
+          name="phone"
+          type="tel"
+          required
+          autocomplete="tel"
+        >
+
+        <label for="customerEmail">
+          Email address
+        </label>
+
+        <input
+          id="customerEmail"
+          name="email"
+          type="email"
+          autocomplete="email"
+        >
+
+        <label for="deliveryLocation">
+          Delivery location / county *
+        </label>
+
+        <input
+          id="deliveryLocation"
+          name="location"
+          required
+          placeholder="e.g. Westlands, Nairobi"
+        >
+
+        <label for="deliveryAddress">
+          Specific delivery address / instructions
+        </label>
+
+        <textarea
+          id="deliveryAddress"
+          name="address"
+          rows="3"
+        ></textarea>
+
+        <button class="btn btn-gold" type="submit">
+          GENERATE INVOICE
+        </button>
+
+      </form>
+
+      <!-- GENERATED INVOICE APPEARS HERE -->
+      <div class="invoice-panel" id="invoicePanel">
+
+        <div class="invoice-empty">
+
+          <h2>Your invoice will appear here</h2>
+
+          <p>
+            Complete your customer details and select
+            Generate Invoice. Your selected products and
+            order total will be shown here before you send
+            the order.
+          </p>
+
+          <a href="shop.html" class="text-link">
+            RETURN TO SHOP →
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+
+  <div class="footer-inner">
+
+    <a href="index.html" class="footer-brand">
+      EPOXY <strong>SPELL</strong> <span>KENYA</span>
+    </a>
+
+    <div class="footer-contact">
+
+      <a href="tel:+254734055529">
+        CALL: 0734 055 529
+      </a>
+
+      <a href="https://wa.me/254734055529" target="_blank" rel="noopener">
+        WHATSAPP: 0734 055 529
+      </a>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        © <span id="currentYear"></span> Epoxy Spell Kenya.
+      </span>
+
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+
+  </div>
+
+</footer>
+
+<script src="app.js"></script>
+<script src="shop.js"></script>
+
+</body>
+</html>
