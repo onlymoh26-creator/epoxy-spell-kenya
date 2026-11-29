@@ -105,6 +105,27 @@
       text-align: left !important;
     }
 
+    /* RED PAYMENT PENDING STAMP */
+
+    .quotation-invoice .payment-pending-stamp {
+      display: inline-block !important;
+      margin: 16px 0 8px 4px !important;
+      padding: 9px 18px !important;
+      border: 3px solid #c62828 !important;
+      border-radius: 5px !important;
+      color: #c62828 !important;
+      background: transparent !important;
+      font-family: "Montserrat", sans-serif !important;
+      font-size: 17px !important;
+      font-weight: 800 !important;
+      letter-spacing: 2px !important;
+      line-height: 1.2 !important;
+      text-align: center !important;
+      transform: rotate(-5deg);
+      opacity: .9;
+      text-transform: uppercase;
+    }
+
     .quotation-invoice .invoice-terms {
       margin: 25px 0 18px !important;
       padding: 17px !important;
@@ -153,6 +174,11 @@
       .quotation-invoice .invoice-title {
         font-size: 21px !important;
       }
+
+      .quotation-invoice .payment-pending-stamp {
+        font-size: 14px !important;
+        padding: 8px 12px !important;
+      }
     }
 
     @media print {
@@ -177,6 +203,14 @@
 
       .quotation-invoice .quotation-invoice-actions {
         display: none !important;
+      }
+
+      .quotation-invoice .payment-pending-stamp {
+        display: inline-block !important;
+        color: #c62828 !important;
+        border-color: #c62828 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
     }
   </style>
@@ -383,6 +417,12 @@
         </table>
 
         <h2 class="invoice-title">PROFORMA INVOICE</h2>
+
+        <!-- PAYMENT STATUS STAMP -->
+
+        <div class="payment-pending-stamp">
+          PAYMENT PENDING
+        </div>
 
       </div>
 
