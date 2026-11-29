@@ -1,3 +1,4 @@
+
 "use strict";
 
 /*
@@ -8,6 +9,13 @@
   - Pack sizes
   - Selling prices
   - Product image filenames
+  - Flooring category, where applicable
+
+  Flooring category values:
+  residential
+  commercial
+  industrial
+  metallic
 
   Example:
 
@@ -15,17 +23,33 @@
     id: "resin-kit-1",
     name: "Product name",
     category: "Epoxy Resin",
+    flooringCategory: "residential",
     description: "Pack size and details",
     price: 4500,
     image: "images/product.jpg"
   }
-
-  Prices must be numeric Kenyan shilling selling prices.
 */
 
 const PRODUCTS = [];
 
 const CART_KEY = "epoxySpellCartV1";
+
+const FLOORING_CATEGORIES = {
+  residential: "Residential Epoxy Flooring",
+  commercial: "Commercial Epoxy Flooring",
+  industrial: "Industrial Epoxy Flooring",
+  metallic: "Metallic & Decorative Epoxy"
+};
+
+/* READ SELECTED CATEGORY FROM GALLERY LINK */
+
+const requestedCategory = new URLSearchParams(
+  window.location.search
+).get("category");
+
+const selectedCategory = FLOORING_CATEGORIES[requestedCategory]
+  ? requestedCategory
+  : null;
 
 const money = amount => {
   return new Intl.NumberFormat("en-KE", {
@@ -34,6 +58,16 @@ const money = amount => {
     maximumFractionDigits: 0
   }).format(amount);
 };
+
+/* CATEGORY FILTER */
+
+function getVisibleProducts() {
+  if (!selectedCategory) return PRODUCTS;
+
+  return PRODUCTS.filter(product =>
+    product.flooringCategory === selectedCategory
+  );
+}
 
 /* READ SAVED CART */
 
@@ -81,12 +115,39 @@ function renderProducts() {
 
   if (!grid) return;
 
+  grid.replaceChildren();
+
+  if (selectedCategory && status) {
+    status.textContent =
+      `Selected category: ${FLOORING_CATEGORIES[selectedCategory]}`;
+  }
+
   if (!PRODUCTS.length) {
     if (pending) pending.hidden = false;
 
     if (status) {
+      status.textContent = selectedCategory
+        ? `${FLOORING_CATEGORIES[selectedCategory]} selected. The catalogue is waiting for confirmed product details and selling prices.`
+        : "The catalogue is waiting for confirmed product details and selling prices.";
+    }
+
+    return;
+  }
+
+  const visibleProducts = getVisibleProducts();
+
+  if (pending) pending.hidden = visibleProducts.length === 0;
+
+  if (!visibleProducts.length) {
+    if (pending) {
+      pending.textContent = selectedCategory
+        ? `No products have been assigned to ${FLOORING_CATEGORIES[selectedCategory]} yet. Please check another category or contact our team.`
+        : "No products are currently available.";
+    }
+
+    if (status) {
       status.textContent =
-        "The catalogue is waiting for confirmed product details and selling prices.";
+        `${FLOORING_CATEGORIES[selectedCategory] || "Shop"} selected`;
     }
 
     return;
@@ -95,10 +156,12 @@ function renderProducts() {
   if (pending) pending.hidden = true;
 
   if (status) {
-    status.textContent = `${PRODUCTS.length} products available`;
+    status.textContent = selectedCategory
+      ? `${visibleProducts.length} products in ${FLOORING_CATEGORIES[selectedCategory]}`
+      : `${visibleProducts.length} products available`;
   }
 
-  PRODUCTS.forEach(product => {
+  visibleProducts.forEach(product => {
     const card = document.createElement("article");
 
     card.className = "product-card";
@@ -405,6 +468,8 @@ if (checkoutForm) {
       if (!items.length || !total) return;
 
       const panel = document.getElementById("invoicePanel");
+
+      if (!panel) return;
 
       panel.innerHTML = `
         <div class="invoice-document">
