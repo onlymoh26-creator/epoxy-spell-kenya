@@ -1230,3 +1230,40 @@ textarea {
     display: none !important;
   }
 }
+
+/* ROUNDED PHOTO FRAMES */
+
+.gallery-image {
+  border-radius: 14px;
+}
+
+.gallery-feature-link {
+  border-radius: 16px;
+}
+
+.product-card {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.product-card > img {
+  border-radius: 0;
+}
+
+/* GALLERY QUOTATION BUTTONS */
+
+.gallery-quotation {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.gallery-quotation .btn {
+  border-radius: 5px;
+}
+
+/* ROUNDED LIGHTBOX IMAGE */
+
+.lightbox img {
+  border-radius: 12px;
+}
