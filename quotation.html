@@ -16,6 +16,130 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* INVOICE HEADER LAYOUT */
+    .invoice-document .invoice-top {
+      display: block !important;
+      width: 100% !important;
+      margin-bottom: 24px;
+    }
+
+    .invoice-document .invoice-business-row {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 12px !important;
+      width: 100% !important;
+      min-width: 0;
+    }
+
+    .invoice-document .invoice-logo {
+      display: block !important;
+      width: 110px !important;
+      min-width: 110px !important;
+      max-width: 110px !important;
+      height: 80px !important;
+      max-height: 80px !important;
+      object-fit: contain !important;
+      object-position: left center !important;
+      flex: 0 0 110px !important;
+      margin: 0 !important;
+    }
+
+    .invoice-document .invoice-business-details {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      text-align: right !important;
+      margin-left: auto !important;
+    }
+
+    .invoice-document .invoice-business-details h2 {
+      margin: 0 0 7px !important;
+      font-family: "Montserrat", sans-serif;
+      font-size: 15px !important;
+      line-height: 1.3;
+      font-weight: 800;
+      color: #262626;
+    }
+
+    .invoice-document .invoice-business-details p {
+      margin: 4px 0 !important;
+      font-size: 11px !important;
+      line-height: 1.5;
+      color: #555;
+    }
+
+    .invoice-document .invoice-title {
+      display: block;
+      margin: 20px 0 0 !important;
+      font-family: "Montserrat", sans-serif;
+      font-size: 24px !important;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #262626;
+      text-align: left;
+    }
+
+    .invoice-document .invoice-terms {
+      margin: 25px 0 18px;
+      padding: 17px;
+      background: #f8f7f4;
+      border-left: 3px solid #b99243;
+    }
+
+    .invoice-document .invoice-terms h3 {
+      margin: 0 0 9px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .invoice-document .invoice-terms p {
+      margin: 0;
+      color: #262626;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    @media print {
+      .quotation-status {
+        display: none !important;
+      }
+
+      .invoice-document .invoice-business-row {
+        display: flex !important;
+        flex-direction: row !important;
+      }
+
+      .invoice-document .invoice-logo {
+        width: 110px !important;
+        min-width: 110px !important;
+        max-width: 110px !important;
+        height: 80px !important;
+        object-fit: contain !important;
+      }
+    }
+
+    @media screen and (max-width: 380px) {
+      .invoice-document .invoice-logo {
+        width: 90px !important;
+        min-width: 90px !important;
+        max-width: 90px !important;
+        height: 70px !important;
+        flex-basis: 90px !important;
+      }
+
+      .invoice-document .invoice-business-details h2 {
+        font-size: 12px !important;
+      }
+
+      .invoice-document .invoice-business-details p {
+        font-size: 10px !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -220,7 +344,7 @@
 
     <section class="quotation-invoice invoice-document" id="quotationInvoice" hidden>
 
-      <!-- INVOICE BUSINESS HEADER -->
+      <!-- INVOICE HEADER: LOGO LEFT, DETAILS RIGHT -->
 
       <div class="invoice-top">
 
@@ -230,6 +354,9 @@
             src="images/epoxy-logo.png"
             alt="Epoxy Spell Kenya Logo"
             class="invoice-logo"
+            width="110"
+            height="80"
+            style="width:110px;max-width:110px;height:80px;object-fit:contain;display:block;flex:0 0 110px;"
           >
 
           <div class="invoice-business-details">
@@ -341,7 +468,6 @@
 
       </div>
 
-      <!-- Kept for quotation.js compatibility; hidden from the invoice. -->
       <p class="quotation-status" id="quotationStatus" hidden></p>
 
     </section>
