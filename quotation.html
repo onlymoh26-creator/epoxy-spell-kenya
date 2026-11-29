@@ -8,7 +8,7 @@
 
   <title>Flooring Quotation | Epoxy Spell Kenya</title>
 
-  <meta name="description" content="Request an epoxy flooring quotation from Epoxy Spell Kenya. Calculate materials, optional primer, terrazzo flakes and installation costs.">
+  <meta name="description" content="Request an epoxy flooring quotation from Epoxy Spell Kenya.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,11 +51,7 @@
     .quotation-invoice img.invoice-logo {
       display: block !important;
       width: 100px !important;
-      min-width: 100px !important;
-      max-width: 100px !important;
       height: 75px !important;
-      min-height: 75px !important;
-      max-height: 75px !important;
       object-fit: contain !important;
       object-position: left center !important;
       margin: 0 !important;
@@ -76,18 +72,14 @@
 
     .quotation-invoice .invoice-business-details h2 {
       margin: 0 0 5px !important;
-      padding: 0 !important;
       font-family: "Montserrat", sans-serif !important;
       font-size: 15px !important;
       font-weight: 800 !important;
-      line-height: 1.3 !important;
       color: #262626 !important;
     }
 
     .quotation-invoice .invoice-business-details p {
-      margin: 2px 0 !important;
-      padding: 0 !important;
-      font-family: "Inter", sans-serif !important;
+      margin: 3px 0 !important;
       font-size: 10px !important;
       line-height: 1.4 !important;
       color: #555 !important;
@@ -96,30 +88,32 @@
     .quotation-invoice .invoice-title {
       display: block !important;
       margin: 14px 0 0 !important;
-      padding: 0 !important;
       font-family: "Montserrat", sans-serif !important;
       font-size: 23px !important;
       font-weight: 800 !important;
-      line-height: 1.2 !important;
       color: #262626 !important;
       text-align: left !important;
     }
 
-    /* INVOICE TOTAL AND PAYMENT STAMP */
+    /* GRAND TOTAL: LABEL LEFT, AMOUNT AND STAMP RIGHT */
 
     .quotation-invoice .invoice-grand-total {
       display: grid !important;
-      grid-template-columns: 1fr auto !important;
+      grid-template-columns: minmax(0, 1fr) auto !important;
       align-items: start !important;
       width: 100% !important;
-      gap: 10px !important;
+      gap: 12px !important;
       margin: 14px 0 0 !important;
+      padding: 12px 0 !important;
+      border-top: 2px solid #262626 !important;
     }
 
     .quotation-invoice .invoice-grand-total > span {
       grid-column: 1 !important;
       grid-row: 1 !important;
+      justify-self: start !important;
       align-self: center !important;
+      text-align: left !important;
     }
 
     .quotation-invoice .invoice-total-right {
@@ -130,26 +124,35 @@
       align-items: flex-end !important;
       justify-content: flex-start !important;
       text-align: right !important;
-      min-width: 0 !important;
+      width: max-content !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
     }
 
     .quotation-invoice .invoice-total-right #invoiceTotal {
       display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
       text-align: right !important;
       white-space: nowrap !important;
-      margin: 0 !important;
+      font-family: "Montserrat", sans-serif !important;
+      font-size: 21px !important;
+      font-weight: 800 !important;
     }
 
     .quotation-invoice .payment-pending-stamp {
-      display: inline-block !important;
-      margin: 9px 0 0 !important;
-      padding: 7px 12px !important;
+      display: block !important;
+      width: max-content !important;
+      max-width: 100% !important;
+      margin: 10px 0 0 auto !important;
+      padding: 8px 13px !important;
       border: 3px solid #c62828 !important;
       border-radius: 5px !important;
       color: #c62828 !important;
       background: transparent !important;
       font-family: "Montserrat", sans-serif !important;
-      font-size: 15px !important;
+      font-size: 14px !important;
       font-weight: 800 !important;
       letter-spacing: 1.5px !important;
       line-height: 1.2 !important;
@@ -157,14 +160,13 @@
       white-space: nowrap !important;
       transform: rotate(-5deg);
       opacity: .9;
-      text-transform: uppercase;
     }
 
     /* TERMS */
 
     .quotation-invoice .invoice-terms {
-      margin: 17px 0 12px !important;
-      padding: 12px !important;
+      margin: 15px 0 10px !important;
+      padding: 11px !important;
       background: #f8f7f4 !important;
       border-left: 3px solid #b99243 !important;
     }
@@ -192,11 +194,7 @@
 
       .quotation-invoice img.invoice-logo {
         width: 84px !important;
-        min-width: 84px !important;
-        max-width: 84px !important;
         height: 68px !important;
-        min-height: 68px !important;
-        max-height: 68px !important;
       }
 
       .quotation-invoice .invoice-business-details h2 {
@@ -207,17 +205,13 @@
         font-size: 9px !important;
       }
 
-      .quotation-invoice .invoice-title {
-        font-size: 21px !important;
-      }
-
       .quotation-invoice .payment-pending-stamp {
-        font-size: 12px !important;
+        font-size: 11px !important;
         padding: 7px 9px !important;
       }
     }
 
-    /* SINGLE-PAGE A4 PRINT LAYOUT */
+    /* A4 SINGLE-PAGE PRINT */
 
     @page {
       size: A4 portrait;
@@ -229,7 +223,6 @@
       body {
         width: 100% !important;
         height: auto !important;
-        min-height: 0 !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #fff !important;
@@ -258,14 +251,21 @@
       .quotation-section {
         display: block !important;
         width: 100% !important;
-        max-width: none !important;
         margin: 0 !important;
         padding: 0 !important;
       }
 
-      .quotation-invoice {
+      /* OVERRIDES THE OLD .invoice-document ABSOLUTE POSITION RULE */
+
+      .quotation-invoice,
+      .quotation-invoice.invoice-document {
         display: block !important;
-        position: relative !important;
+        position: static !important;
+        inset: auto !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
         width: 100% !important;
         max-width: none !important;
         min-height: 0 !important;
@@ -274,14 +274,14 @@
         margin: 0 !important;
         padding: 0 !important;
         border: 0 !important;
+        border-radius: 0 !important;
         box-shadow: none !important;
+        overflow: visible !important;
         background: #fff !important;
         color: #262626 !important;
         font-family: "Inter", sans-serif !important;
-        font-size: 10px !important;
-        line-height: 1.3 !important;
-        overflow: visible !important;
-        transform: none !important;
+        font-size: 9px !important;
+        line-height: 1.25 !important;
         page-break-before: avoid !important;
         page-break-after: avoid !important;
         page-break-inside: avoid !important;
@@ -291,79 +291,78 @@
       }
 
       .quotation-invoice .invoice-top {
-        margin-bottom: 9px !important;
-      }
-
-      .quotation-invoice .invoice-business-table {
-        display: table !important;
-        width: 100% !important;
-        table-layout: fixed !important;
+        margin-bottom: 7px !important;
       }
 
       .quotation-invoice img.invoice-logo {
-        width: 85px !important;
-        min-width: 85px !important;
-        max-width: 85px !important;
-        height: 62px !important;
-        min-height: 62px !important;
-        max-height: 62px !important;
+        width: 82px !important;
+        height: 60px !important;
       }
 
       .quotation-invoice .invoice-business-details h2 {
-        font-size: 13px !important;
+        font-size: 12px !important;
         margin-bottom: 3px !important;
       }
 
       .quotation-invoice .invoice-business-details p {
+        font-size: 8px !important;
+        line-height: 1.2 !important;
+        margin: 2px 0 !important;
+      }
+
+      .quotation-invoice .invoice-title {
+        font-size: 19px !important;
+        margin-top: 8px !important;
+      }
+
+      .quotation-invoice .invoice-meta {
+        margin: 7px 0 !important;
+        padding: 6px 0 !important;
+      }
+
+      .quotation-invoice .invoice-meta small {
+        font-size: 8px !important;
+        margin-bottom: 3px !important;
+      }
+
+      .quotation-invoice .invoice-meta strong {
+        font-size: 9px !important;
+      }
+
+      .quotation-invoice h3 {
+        font-size: 10px !important;
+        margin: 6px 0 3px !important;
+      }
+
+      .quotation-invoice > p {
         font-size: 9px !important;
         line-height: 1.25 !important;
         margin: 2px 0 !important;
       }
 
-      .quotation-invoice .invoice-title {
-        font-size: 20px !important;
-        margin-top: 9px !important;
-      }
-
-      .quotation-invoice .invoice-meta {
-        margin: 8px 0 !important;
-        padding: 7px 0 !important;
-      }
-
-      .quotation-invoice h3 {
-        font-size: 10px !important;
-        margin: 7px 0 4px !important;
-      }
-
-      .quotation-invoice p {
-        font-size: 9px !important;
-        line-height: 1.3 !important;
-        margin: 3px 0 !important;
-      }
-
       .quotation-invoice .invoice-table-wrap {
-        margin: 8px 0 !important;
+        margin: 7px 0 !important;
         overflow: visible !important;
       }
 
       .quotation-invoice .invoice-table {
         width: 100% !important;
         border-collapse: collapse !important;
-        font-size: 9px !important;
+        font-size: 8px !important;
       }
 
       .quotation-invoice .invoice-table th,
       .quotation-invoice .invoice-table td {
         padding: 5px 6px !important;
-        font-size: 9px !important;
-        line-height: 1.25 !important;
+        font-size: 8px !important;
+        line-height: 1.2 !important;
       }
 
       .quotation-invoice .invoice-grand-total {
         display: grid !important;
-        grid-template-columns: 1fr auto !important;
-        width: 100% !important;
-        margin: 9px 0 0 !important;
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        margin: 7px 0 0 !important;
+        padding: 7px 0 !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
@@ -378,49 +377,40 @@
       }
 
       .quotation-invoice .invoice-total-right #invoiceTotal {
-        white-space: nowrap !important;
-        text-align: right !important;
-      }
-
-      .quotation-invoice .invoice-payment-status {
-        display: none !important;
+        font-size: 17px !important;
       }
 
       .quotation-invoice .payment-pending-stamp {
-        display: inline-block !important;
-        margin-top: 7px !important;
+        display: block !important;
+        margin: 7px 0 0 auto !important;
+        padding: 5px 9px !important;
+        font-size: 11px !important;
         color: #c62828 !important;
-        border-color: #c62828 !important;
-        font-size: 13px !important;
-        padding: 6px 10px !important;
+        border: 2px solid #c62828 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
 
       .quotation-invoice .invoice-terms {
-        margin: 12px 0 8px !important;
-        padding: 9px !important;
+        margin: 9px 0 6px !important;
+        padding: 8px !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
 
       .quotation-invoice .invoice-terms h3 {
-        font-size: 10px !important;
-        margin: 0 0 4px !important;
+        font-size: 9px !important;
+        margin: 0 0 3px !important;
       }
 
       .quotation-invoice .invoice-terms p {
-        font-size: 9px !important;
-        line-height: 1.35 !important;
+        font-size: 8px !important;
+        line-height: 1.25 !important;
       }
 
       .quotation-invoice a {
         color: #262626 !important;
         text-decoration: none !important;
-      }
-
-      .quotation-invoice > p:last-of-type {
-        margin-top: 5px !important;
       }
 
       * {
@@ -433,22 +423,15 @@
 
 <body>
 
-  <!-- HEADER -->
-
   <header class="site-header" id="top">
     <div class="header-inner">
-
       <a href="index.html" class="brand">
         <img src="images/epoxy-logo.png" alt="Epoxy Spell Kenya" class="brand-logo">
-        <span class="brand-name">
-          EPOXY SPELL <strong>KENYA</strong>
-        </span>
+        <span class="brand-name">EPOXY SPELL <strong>KENYA</strong></span>
       </a>
 
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span><span></span>
       </button>
 
       <nav class="main-nav" id="mainNav">
@@ -456,17 +439,12 @@
         <a href="gallery.html">Gallery</a>
         <a href="shop.html">Shop</a>
       </nav>
-
     </div>
   </header>
 
-  <!-- PAGE INTRODUCTION -->
-
   <section class="page-hero">
     <p class="eyebrow">EPOXY SPELL KENYA</p>
-
     <h1>Flooring <span class="gold-text">Quotation</span></h1>
-
     <p>
       Tell us about your flooring project. Enter your floor area,
       select any optional finishes and generate your estimated
@@ -474,14 +452,11 @@
     </p>
   </section>
 
-  <!-- QUOTATION FORM AND CALCULATOR -->
-
   <main class="quotation-section">
 
     <div class="quotation-layout">
 
       <section class="quotation-form">
-
         <p class="eyebrow">PROJECT INFORMATION</p>
         <h2>Your Details</h2>
 
@@ -534,13 +509,9 @@
           </button>
 
         </form>
-
       </section>
 
-      <!-- LIVE COST SUMMARY -->
-
       <aside class="quotation-summary">
-
         <p class="eyebrow">LIVE ESTIMATE</p>
         <h2>Cost Summary</h2>
 
@@ -594,7 +565,6 @@
           selected materials. Final site requirements may need
           confirmation before installation.
         </p>
-
       </aside>
 
     </div>
@@ -633,8 +603,6 @@
 
       </div>
 
-      <!-- INVOICE REFERENCE AND DATE -->
-
       <div class="invoice-meta">
         <div>
           <small>INVOICE REFERENCE</small>
@@ -647,8 +615,6 @@
         </div>
       </div>
 
-      <!-- CLIENT DETAILS -->
-
       <h3>CLIENT DETAILS</h3>
 
       <p><strong>Client:</strong> <span id="invoiceCustomer">-</span></p>
@@ -657,8 +623,6 @@
       <p><strong>Flooring Category:</strong> <span id="invoiceCategory">-</span></p>
       <p><strong>Floor Area:</strong> <span id="invoiceArea">-</span></p>
       <p><strong>Coverage Supplied:</strong> <span id="invoiceCoverage">-</span></p>
-
-      <!-- INVOICE ITEMS -->
 
       <div class="invoice-table-wrap">
         <table class="invoice-table">
@@ -674,21 +638,16 @@
         </table>
       </div>
 
-      <!-- GRAND TOTAL AND STAMP IN THE SAME RIGHT-HAND COLUMN -->
+      <!-- THE AMOUNT AND STAMP SHARE ONE RIGHT-HAND CONTAINER -->
 
       <div class="invoice-grand-total">
         <span>GRAND TOTAL</span>
 
         <div class="invoice-total-right">
           <strong id="invoiceTotal">KSh 0</strong>
-
-          <div class="payment-pending-stamp">
-            PAYMENT PENDING
-          </div>
+          <div class="payment-pending-stamp">PAYMENT PENDING</div>
         </div>
       </div>
-
-      <!-- TERMS AND CONDITIONS -->
 
       <div class="invoice-terms">
         <h3>TERMS & CONDITIONS</h3>
@@ -699,14 +658,10 @@
         </p>
       </div>
 
-      <!-- OFFICIAL CONTACT -->
-
       <p>
         <strong>Official WhatsApp:</strong>
         <a href="https://wa.me/254734055529">0734055529</a>
       </p>
-
-      <!-- INVOICE ACTIONS -->
 
       <div class="quotation-invoice-actions">
         <button type="button" class="btn btn-gold" id="printQuotation">
@@ -723,8 +678,6 @@
     </section>
 
   </main>
-
-  <!-- FOOTER -->
 
   <footer class="site-footer">
     <div class="footer-inner">
@@ -759,8 +712,6 @@
 
     </div>
   </footer>
-
-  <!-- FLOATING WHATSAPP BUTTON -->
 
   <a
     href="https://wa.me/254734055529"
