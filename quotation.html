@@ -95,7 +95,7 @@
       text-align: left !important;
     }
 
-    /* GRAND TOTAL: LABEL LEFT, AMOUNT AND STAMP RIGHT */
+    /* GRAND TOTAL AND PAYMENT STAMP */
 
     .quotation-invoice .invoice-grand-total {
       display: grid !important;
@@ -211,7 +211,7 @@
       }
     }
 
-    /* A4 SINGLE-PAGE PRINT */
+    /* A4 PRINT - PRESERVE ORIGINAL INVOICE APPEARANCE */
 
     @page {
       size: A4 portrait;
@@ -238,6 +238,8 @@
         visibility: visible !important;
       }
 
+      /* Hide website elements, but retain invoice contents */
+
       .site-header,
       .page-hero,
       .quotation-layout,
@@ -251,11 +253,15 @@
       .quotation-section {
         display: block !important;
         width: 100% !important;
+        max-width: none !important;
         margin: 0 !important;
         padding: 0 !important;
       }
 
-      /* OVERRIDES THE OLD .invoice-document ABSOLUTE POSITION RULE */
+      /*
+        Cancel the old absolute positioning from styles.css.
+        Keep the original invoice padding, fonts, spacing and proportions.
+      */
 
       .quotation-invoice,
       .quotation-invoice.invoice-document {
@@ -266,103 +272,46 @@
         right: auto !important;
         bottom: auto !important;
         left: auto !important;
+
         width: 100% !important;
         max-width: none !important;
         min-height: 0 !important;
         height: auto !important;
         max-height: none !important;
+
         margin: 0 !important;
-        padding: 0 !important;
-        border: 0 !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
+        padding: 20px !important;
+
+        box-sizing: border-box !important;
         overflow: visible !important;
-        background: #fff !important;
-        color: #262626 !important;
+
+        /* Do not shrink the original invoice typography */
         font-family: "Inter", sans-serif !important;
-        font-size: 9px !important;
-        line-height: 1.25 !important;
-        page-break-before: avoid !important;
-        page-break-after: avoid !important;
-        page-break-inside: avoid !important;
-        break-before: avoid !important;
-        break-after: avoid !important;
-        break-inside: avoid !important;
+
+        page-break-before: auto !important;
+        page-break-after: auto !important;
+        page-break-inside: auto !important;
+        break-before: auto !important;
+        break-after: auto !important;
+        break-inside: auto !important;
       }
 
-      .quotation-invoice .invoice-top {
-        margin-bottom: 7px !important;
-      }
+      /* Preserve the original logo size */
 
       .quotation-invoice img.invoice-logo {
-        width: 82px !important;
-        height: 60px !important;
+        width: 100px !important;
+        height: 75px !important;
       }
 
-      .quotation-invoice .invoice-business-details h2 {
-        font-size: 12px !important;
-        margin-bottom: 3px !important;
-      }
-
-      .quotation-invoice .invoice-business-details p {
-        font-size: 8px !important;
-        line-height: 1.2 !important;
-        margin: 2px 0 !important;
-      }
-
-      .quotation-invoice .invoice-title {
-        font-size: 19px !important;
-        margin-top: 8px !important;
-      }
-
-      .quotation-invoice .invoice-meta {
-        margin: 7px 0 !important;
-        padding: 6px 0 !important;
-      }
-
-      .quotation-invoice .invoice-meta small {
-        font-size: 8px !important;
-        margin-bottom: 3px !important;
-      }
-
-      .quotation-invoice .invoice-meta strong {
-        font-size: 9px !important;
-      }
-
-      .quotation-invoice h3 {
-        font-size: 10px !important;
-        margin: 6px 0 3px !important;
-      }
-
-      .quotation-invoice > p {
-        font-size: 9px !important;
-        line-height: 1.25 !important;
-        margin: 2px 0 !important;
-      }
-
-      .quotation-invoice .invoice-table-wrap {
-        margin: 7px 0 !important;
-        overflow: visible !important;
-      }
-
-      .quotation-invoice .invoice-table {
-        width: 100% !important;
-        border-collapse: collapse !important;
-        font-size: 8px !important;
-      }
-
-      .quotation-invoice .invoice-table th,
-      .quotation-invoice .invoice-table td {
-        padding: 5px 6px !important;
-        font-size: 8px !important;
-        line-height: 1.2 !important;
-      }
+      /* Keep the total and stamp together on the right */
 
       .quotation-invoice .invoice-grand-total {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) auto !important;
-        margin: 7px 0 0 !important;
-        padding: 7px 0 !important;
+        align-items: start !important;
+        width: 100% !important;
+        margin: 14px 0 0 !important;
+        padding: 12px 0 !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
@@ -377,35 +326,23 @@
       }
 
       .quotation-invoice .invoice-total-right #invoiceTotal {
-        font-size: 17px !important;
+        font-size: 21px !important;
       }
 
       .quotation-invoice .payment-pending-stamp {
         display: block !important;
-        margin: 7px 0 0 auto !important;
-        padding: 5px 9px !important;
-        font-size: 11px !important;
+        margin: 10px 0 0 auto !important;
+        padding: 8px 13px !important;
+        font-size: 14px !important;
         color: #c62828 !important;
-        border: 2px solid #c62828 !important;
+        border: 3px solid #c62828 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
 
       .quotation-invoice .invoice-terms {
-        margin: 9px 0 6px !important;
-        padding: 8px !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
-      }
-
-      .quotation-invoice .invoice-terms h3 {
-        font-size: 9px !important;
-        margin: 0 0 3px !important;
-      }
-
-      .quotation-invoice .invoice-terms p {
-        font-size: 8px !important;
-        line-height: 1.25 !important;
       }
 
       .quotation-invoice a {
@@ -637,8 +574,6 @@
           <tbody id="invoiceItems"></tbody>
         </table>
       </div>
-
-      <!-- THE AMOUNT AND STAMP SHARE ONE RIGHT-HAND CONTAINER -->
 
       <div class="invoice-grand-total">
         <span>GRAND TOTAL</span>
