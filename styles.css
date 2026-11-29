@@ -1267,3 +1267,199 @@ textarea {
 .lightbox img {
   border-radius: 12px;
 }
+
+/* =====================================
+   FLOORING QUOTATION PAGE
+===================================== */
+
+.quotation-section {
+  padding: 65px 24px;
+  background: #fff;
+}
+
+.quotation-layout {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.quotation-form,
+.quotation-summary,
+.quotation-invoice {
+  padding: 30px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.quotation-form h2,
+.quotation-summary h2,
+.quotation-invoice h2 {
+  margin: 0 0 20px;
+  font: 800 21px var(--heading);
+}
+
+.quotation-form label {
+  display: block;
+  margin: 17px 0 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.quotation-form input,
+.quotation-form select,
+.quotation-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  border: 1px solid #d9d6cf;
+  border-radius: 5px;
+  outline: none;
+  background: #fff;
+  color: var(--ink);
+  font: 13px var(--body);
+}
+
+.quotation-form input:focus,
+.quotation-form select:focus,
+.quotation-form textarea:focus {
+  border-color: var(--gold);
+}
+
+.quotation-form .quotation-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 18px 0;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.quotation-checkbox input {
+  width: 17px;
+  min-height: 17px;
+  margin-top: 2px;
+  accent-color: var(--gold-dark);
+}
+
+.quotation-summary {
+  background: var(--soft);
+}
+
+.quotation-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.quotation-summary-row strong {
+  text-align: right;
+}
+
+.quotation-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 22px 0 5px;
+  font: 800 19px var(--heading);
+}
+
+.quotation-total strong {
+  color: var(--gold-dark);
+}
+
+.quotation-note {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.quotation-form .btn {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.quotation-invoice {
+  max-width: 900px;
+  margin: 35px auto 0;
+}
+
+.quotation-invoice[hidden] {
+  display: none;
+}
+
+.quotation-invoice table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.quotation-invoice th,
+.quotation-invoice td {
+  padding: 12px 9px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.quotation-invoice th {
+  background: var(--soft);
+  font: 800 10px var(--heading);
+}
+
+.quotation-invoice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.quotation-invoice-actions .btn {
+  flex: 1;
+}
+
+.quotation-status {
+  margin-top: 15px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.quotation-status.error {
+  color: #a33327;
+}
+
+.quotation-status.success {
+  color: #247344;
+}
+
+@media (max-width: 760px) {
+  .quotation-section {
+    padding: 40px 16px;
+  }
+
+  .quotation-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .quotation-form,
+  .quotation-summary,
+  .quotation-invoice {
+    padding: 21px 16px;
+  }
+
+  .quotation-invoice-actions {
+    flex-direction: column;
+  }
+
+  .quotation-invoice-actions .btn {
+    width: 100%;
+  }
+}
