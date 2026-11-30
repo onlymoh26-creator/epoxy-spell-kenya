@@ -2,9 +2,13 @@
 /* =========================================
    EPOXY SPELL KENYA
    FLOORING QUOTATION CALCULATOR
+   ONLINE INVOICE + WHATSAPP + PRINT/SAVE
 ========================================= */
 
 const WHATSAPP_NUMBER = "254734055529";
+
+const INVOICE_API_URL =
+  "https://epoxy-spell-invoice-api.onlymoh26.workers.dev/api/invoices";
 
 const PRICES = {
   resin: 4500,
@@ -21,6 +25,13 @@ const form = document.getElementById("quotationForm");
 const areaInput = document.getElementById("floorArea");
 const primerInput = document.getElementById("includePrimer");
 const flakesInput = document.getElementById("includeFlakes");
+
+const invoice = document.getElementById("quotationInvoice");
+const invoiceItems = document.getElementById("invoiceItems");
+
+let savedInvoiceUrl = "";
+let savedInvoiceId = "";
+let currentInvoiceData = null;
 
 const money = amount =>
   "KSh " + Number(amount).toLocaleString("en-KE");
@@ -40,6 +51,11 @@ const getCategoryName = value => {
 
   return categories[value] || "Residential Epoxy Flooring";
 };
+
+
+/* =========================================
+   CALCULATE QUOTATION
+========================================= */
 
 function calculateQuotation() {
   const area = Number(areaInput.value) || 0;
@@ -98,14 +114,18 @@ function calculateQuotation() {
 }
 
 
-/* UPDATE CALCULATOR WHEN CUSTOMER CHANGES INPUTS */
+/* =========================================
+   UPDATE CALCULATOR ON INPUT
+========================================= */
 
 areaInput.addEventListener("input", calculateQuotation);
 primerInput.addEventListener("change", calculateQuotation);
 flakesInput.addEventListener("change", calculateQuotation);
 
 
-/* READ CATEGORY FROM GALLERY LINK */
+/* =========================================
+   READ CATEGORY FROM GALLERY LINK
+========================================= */
 
 const urlParams = new URLSearchParams(window.location.search);
 const requestedCategory = urlParams.get("category");
@@ -114,13 +134,17 @@ const categorySelect = document.getElementById("floorCategory");
 
 if (
   requestedCategory &&
-  ["residential", "commercial", "industrial", "metallic"].includes(requestedCategory)
+  ["residential", "commercial", "industrial", "metallic"].includes(
+    requestedCategory
+  )
 ) {
   categorySelect.value = requestedCategory;
 }
 
 
-/* CREATE INVOICE REFERENCE */
+/* =========================================
+   CREATE INVOICE REFERENCE
+========================================= */
 
 function createInvoiceReference() {
   const now = new Date();
@@ -139,7 +163,9 @@ function createInvoiceReference() {
 }
 
 
-/* ADD INVOICE TABLE ROW */
+/* =========================================
+   ADD INVOICE TABLE ROW
+========================================= */
 
 function addInvoiceRow(description, quantity, unitPrice) {
   const amount = quantity * unitPrice;
@@ -165,13 +191,211 @@ function addInvoiceRow(description, quantity, unitPrice) {
     amountCell
   );
 
-  document.getElementById("invoiceItems").appendChild(row);
+  invoiceItems.appendChild(row);
 }
 
 
-/* GENERATE PROFORMA INVOICE PREVIEW */
+/* =========================================
+   CREATE WORKER INVOICE PAYLOAD
+========================================= */
 
-form.addEventListener("submit", function(event) {
+function buildWorkerInvoice(data) {
+  const {
+    customerName,
+    customerPhone,
+    siteLocation,
+    category,
+    calculation,
+    reference,
+    date
+  } = data;
+
+  const items = [
+    {
+      description: "Epoxy Resin – 20 L Bucket",
+      quantity: calculation.sets,
+      unitPrice: PRICES.resin
+    },
+    {
+      description: "Epoxy Hardener – 5 L Jerrican",
+      quantity: calculation.sets,
+      unitPrice: PRICES.hardener
+    },
+    {
+      description: "Epoxy Flooring Installation Labour",
+      quantity: calculation.sets,
+      unitPrice: PRICES.labour
+    }
+  ];
+
+  if (calculation.primerSelected) {
+    items.push({
+      description: "Epoxy Primer – 5 kg Container",
+      quantity: calculation.primerQuantity,
+      unitPrice: PRICES.primer
+    });
+  }
+
+  if (calculation.flakesSelected) {
+    items.push({
+      description: "Terrazzo Flakes – 2 kg Pack",
+      quantity: calculation.flakesQuantity,
+      unitPrice: PRICES.flakes
+    });
+  }
+
+  const subtotal = items.reduce(
+    (sum, item) => sum + item.quantity * item.unitPrice,
+    0
+  );
+
+  return {
+    invoiceNumber: reference,
+    date: date,
+    status: "PENDING",
+
+    business: {
+      name: "Epoxy Spell Kenya",
+      phone: "0734 055 529",
+      email: "",
+      address: "Kenya"
+    },
+
+    customer: {
+      name: customerName,
+      phone: customerPhone,
+      email: "",
+      address: siteLocation
+    },
+
+    items: items.map(item => ({
+      description: item.description,
+      quantity: item.quantity,
+      unitPrice: item.unitPrice,
+      amount: item.quantity * item.unitPrice
+    })),
+
+    subtotal: subtotal,
+    discount: 0,
+    total: calculation.total,
+
+    notes:
+      "Flooring quotation: " +
+      getCategoryName(category) +
+      ". Floor area: " +
+      calculation.area +
+      " m². Coverage supplied: " +
+      calculation.coverage +
+      " m². This quotation is pending confirmation."
+  };
+}
+
+
+/* =========================================
+   ADD VIEW ONLINE BUTTON
+========================================= */
+
+function addViewOnlineButton() {
+  const existingButton = document.getElementById("viewOnlineQuotation");
+
+  if (existingButton) return existingButton;
+
+  const shareButton = document.getElementById("shareQuotation");
+  const printButton = document.getElementById("printQuotation");
+
+  const button = document.createElement("a");
+
+  button.id = "viewOnlineQuotation";
+  button.textContent = "VIEW INVOICE ONLINE";
+  button.href = "#";
+  button.className = "primary";
+  button.style.display = "inline-block";
+  button.style.padding = "12px 16px";
+  button.style.borderRadius = "7px";
+  button.style.fontWeight = "bold";
+  button.style.textDecoration = "none";
+  button.style.textAlign = "center";
+  button.style.marginRight = "8px";
+  button.style.marginBottom = "8px";
+
+  button.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    if (!savedInvoiceUrl) {
+      alert("Please wait until the invoice has been saved online.");
+      return;
+    }
+
+    window.open(savedInvoiceUrl, "_blank", "noopener");
+  });
+
+  if (shareButton && shareButton.parentElement) {
+    shareButton.parentElement.insertBefore(button, shareButton);
+  } else if (printButton && printButton.parentElement) {
+    printButton.parentElement.insertBefore(button, printButton);
+  } else {
+    invoice.appendChild(button);
+  }
+
+  return button;
+}
+
+
+/* =========================================
+   SAVE INVOICE TO ONLINE WORKER
+========================================= */
+
+async function saveInvoiceOnline(payload) {
+  const statusElement = document.getElementById("quotationStatus");
+
+  statusElement.textContent =
+    "Saving your quotation online. Please wait...";
+
+  const response = await fetch(INVOICE_API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload)
+  });
+
+  let result;
+
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("The invoice server returned an invalid response.");
+  }
+
+  if (!response.ok || !result.success) {
+    throw new Error(
+      result.error || "The quotation could not be saved online."
+    );
+  }
+
+  if (!result.invoiceUrl) {
+    throw new Error(
+      "The invoice was saved, but the server did not return an invoice link."
+    );
+  }
+
+  savedInvoiceUrl = result.invoiceUrl;
+  savedInvoiceId = result.id || "";
+
+  addViewOnlineButton();
+
+  statusElement.textContent =
+    "Quotation saved online. You can now view it, share it through WhatsApp, or print/save it.";
+
+  return result;
+}
+
+
+/* =========================================
+   GENERATE PROFORMA INVOICE
+========================================= */
+
+form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   if (!form.reportValidity()) return;
@@ -185,8 +409,7 @@ form.addEventListener("submit", function(event) {
   const siteLocation =
     document.getElementById("siteLocation").value.trim();
 
-  const category =
-    categorySelect.value;
+  const category = categorySelect.value;
 
   const calculation = calculateQuotation();
 
@@ -206,17 +429,33 @@ form.addEventListener("submit", function(event) {
     total
   } = calculation;
 
-  const invoice = document.getElementById("quotationInvoice");
+  const reference = createInvoiceReference();
+
+  const invoiceDate = new Date().toLocaleDateString("en-KE", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  });
+
+  /* Reset saved link for the new quotation */
+  savedInvoiceUrl = "";
+  savedInvoiceId = "";
+
+  currentInvoiceData = {
+    customerName,
+    customerPhone,
+    siteLocation,
+    category,
+    calculation,
+    reference,
+    date: invoiceDate
+  };
 
   document.getElementById("invoiceReference").textContent =
-    createInvoiceReference();
+    reference;
 
   document.getElementById("invoiceDate").textContent =
-    new Date().toLocaleDateString("en-KE", {
-      day: "2-digit",
-      month: "long",
-      year: "numeric"
-    });
+    invoiceDate;
 
   document.getElementById("invoiceCustomer").textContent =
     customerName;
@@ -236,7 +475,6 @@ form.addEventListener("submit", function(event) {
   document.getElementById("invoiceCoverage").textContent =
     coverage + " m²";
 
-  const invoiceItems = document.getElementById("invoiceItems");
   invoiceItems.replaceChildren();
 
   addInvoiceRow(
@@ -278,30 +516,73 @@ form.addEventListener("submit", function(event) {
 
   invoice.hidden = false;
 
-  document.getElementById("quotationStatus").textContent =
-    "This is a browser-generated proforma invoice preview. It has not yet been saved to permanent online storage.";
+  addViewOnlineButton();
+
+  const shareButton = document.getElementById("shareQuotation");
+  const printButton = document.getElementById("printQuotation");
+
+  if (shareButton) {
+    shareButton.disabled = true;
+    shareButton.style.opacity = "0.6";
+  }
+
+  if (printButton) {
+    printButton.disabled = false;
+  }
 
   invoice.scrollIntoView({
     behavior: "smooth",
     block: "start"
   });
+
+  const payload = buildWorkerInvoice(currentInvoiceData);
+
+  try {
+    await saveInvoiceOnline(payload);
+
+    if (shareButton) {
+      shareButton.disabled = false;
+      shareButton.style.opacity = "1";
+    }
+  } catch (error) {
+    document.getElementById("quotationStatus").textContent =
+      "The quotation preview is ready, but it could not be saved online. " +
+      error.message;
+
+    alert(
+      "The quotation preview has been generated, but online saving failed.\n\n" +
+      error.message
+    );
+  }
 });
 
 
-/* PRINT OR SAVE AS PDF */
+/* =========================================
+   PRINT OR SAVE AS PDF
+========================================= */
 
 document.getElementById("printQuotation").addEventListener("click", function() {
+  if (invoice.hidden) {
+    alert("Generate the proforma invoice first.");
+    return;
+  }
+
   window.print();
 });
 
 
-/* SHARE INVOICE SUMMARY THROUGH WHATSAPP */
+/* =========================================
+   SHARE SAVED INVOICE THROUGH WHATSAPP
+========================================= */
 
 document.getElementById("shareQuotation").addEventListener("click", function() {
-  const invoice = document.getElementById("quotationInvoice");
-
   if (invoice.hidden) {
     alert("Generate the proforma invoice first.");
+    return;
+  }
+
+  if (!savedInvoiceUrl) {
+    alert("Please wait until the quotation has been saved online.");
     return;
   }
 
@@ -310,21 +591,6 @@ document.getElementById("shareQuotation").addEventListener("click", function() {
 
   const customer =
     document.getElementById("invoiceCustomer").textContent;
-
-  const phone =
-    document.getElementById("invoicePhone").textContent;
-
-  const location =
-    document.getElementById("invoiceLocation").textContent;
-
-  const category =
-    document.getElementById("invoiceCategory").textContent;
-
-  const area =
-    document.getElementById("invoiceArea").textContent;
-
-  const coverage =
-    document.getElementById("invoiceCoverage").textContent;
 
   const total =
     document.getElementById("invoiceTotal").textContent;
@@ -335,18 +601,16 @@ document.getElementById("shareQuotation").addEventListener("click", function() {
     "",
     "Reference: " + reference,
     "Client: " + customer,
-    "Contact: " + phone,
-    "Site Location: " + location,
-    "Category: " + category,
-    "Floor Area: " + area,
-    "Coverage Supplied: " + coverage,
     "Estimated Total: " + total,
     "",
-    "This is a preliminary proforma invoice preview.",
+    "View your invoice online:",
+    savedInvoiceUrl,
+    "",
+    "Status: PAYMENT PENDING",
     "Please contact us to confirm the quotation.",
     "",
     "Epoxy Spell Kenya",
-    "0734055529"
+    "0734 055 529"
   ].join("\n");
 
   const whatsappURL =
@@ -359,7 +623,9 @@ document.getElementById("shareQuotation").addEventListener("click", function() {
 });
 
 
-/* FOOTER YEAR */
+/* =========================================
+   FOOTER YEAR
+========================================= */
 
 const yearElement = document.getElementById("currentYear");
 
@@ -368,6 +634,8 @@ if (yearElement) {
 }
 
 
-/* INITIAL CALCULATION */
+/* =========================================
+   INITIAL CALCULATION
+========================================= */
 
 calculateQuotation();
