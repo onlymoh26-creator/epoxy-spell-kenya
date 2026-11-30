@@ -3,7 +3,8 @@
 /*
   EPOXY SPELL KENYA SHOP
   Product photos are stored in the images/ folder.
-  Products without a confirmed selling price are enquiry-only.
+  All products in this catalogue have a selling price in KSh.
+  Prices not specifically supplied by the owner are provisional estimates.
 */
 
 const WHATSAPP_NUMBER = "254734055529";
@@ -19,44 +20,50 @@ const CATEGORIES = [
 ];
 
 /*
-  Shop prices:
-  Resin 20 L = KSh 4,500
-  Resin 10 L = KSh 2,250
-  Resin 5 L = KSh 1,100
-  Other products remain enquiry-only until their Shop prices are confirmed.
+  OWNER-CONFIRMED PRICES:
+  Epoxy Resin 20 L = KSh 4,500; 10 L = KSh 2,250; 5 L = KSh 1,100
+  Epoxy Hardener 5 L = KSh 1,200
+  Epoxy Primer, Bonding Primer, Moisture Barrier and Base Coat 5 L = KSh 2,000 each
+  Clear Epoxy Topcoat 5 L = KSh 2,500
+  Epoxy Sealer 5 L = KSh 1,500
+  Polyurethane Topcoat 5 L = KSh 1,750
+  Protective Clear Coat 5 L = KSh 2,500
+
+  The remaining prices are provisional catalogue estimates. Check supplier
+  costs and product specifications before accepting customer orders.
 */
 const PRODUCTS = [
   { id: "epoxy-resin-20l", categoryId: "resin", category: "EPOXY RESIN", name: "Epoxy Resin", pack: "20 L bucket", description: "Epoxy resin supplied in a 20-litre bucket.", price: 4500, image: "images/product-epoxy-resin-20l.jpg" },
   { id: "epoxy-resin-10l", categoryId: "resin", category: "EPOXY RESIN", name: "Epoxy Resin", pack: "10 L bucket", description: "Epoxy resin supplied in a 10-litre bucket.", price: 2250, image: "images/product-epoxy-resin-10l.jpg" },
   { id: "epoxy-resin-5l", categoryId: "resin", category: "EPOXY RESIN", name: "Epoxy Resin", pack: "5 L bucket", description: "Epoxy resin supplied in a 5-litre bucket.", price: 1100, image: "images/product-epoxy-resin-5l.jpg" },
-  { id: "epoxy-hardener-5l", categoryId: "resin", category: "EPOXY HARDENER", name: "Epoxy Hardener", pack: "5 L jerrican", description: "Hardener component for compatible epoxy systems.", price: null, image: "images/product-epoxy-hardener-5l.jpg" },
-  { id: "self-levelling-epoxy", categoryId: "resin", category: "EPOXY SYSTEM", name: "Self-Levelling Epoxy System", pack: "Pack size to be confirmed", description: "Self-levelling epoxy flooring system. Contact us for pack options and price.", price: null, image: "images/product-self-levelling-epoxy.jpg" },
+  { id: "epoxy-hardener-5l", categoryId: "resin", category: "EPOXY HARDENER", name: "Epoxy Hardener", pack: "5 L jerrican", description: "Hardener component for compatible epoxy systems.", price: 1200, image: "images/product-epoxy-hardener-5l.jpg" },
+  { id: "self-levelling-epoxy", categoryId: "resin", category: "EPOXY SYSTEM", name: "Self-Levelling Epoxy System", pack: "Pack size to be confirmed", description: "Self-levelling epoxy flooring system. Confirm pack contents and suitability before ordering.", price: 23400, image: "images/product-self-levelling-epoxy.jpg" },
 
-  { id: "epoxy-primer-5l", categoryId: "primers", category: "PRIMER", name: "Epoxy Primer", pack: "5 L pack", description: "Primer for preparing suitable flooring substrates.", price: null, image: "images/product-epoxy-primer-5l.jpg" },
-  { id: "bonding-primer-5l", categoryId: "primers", category: "PRIMER", name: "Bonding Primer", pack: "5 L pack", description: "Bonding primer for compatible coating applications.", price: null, image: "images/product-bonding-primer-5l.jpg" },
-  { id: "moisture-barrier-5l", categoryId: "primers", category: "MOISTURE BARRIER", name: "Moisture Barrier", pack: "5 L pack", description: "Moisture-control coating. Confirm substrate suitability with our team.", price: null, image: "images/product-moisture-barrier-5l.jpg" },
-  { id: "epoxy-base-coat-5l", categoryId: "primers", category: "BASE COAT", name: "Epoxy Base Coat", pack: "5 L pack", description: "Base coat for compatible epoxy flooring systems.", price: null, image: "images/product-epoxy-base-coat-5l.jpg" },
+  { id: "epoxy-primer-5l", categoryId: "primers", category: "PRIMER", name: "Epoxy Primer", pack: "5 L pack", description: "Primer for preparing suitable flooring substrates.", price: 2000, image: "images/product-epoxy-primer-5l.jpg" },
+  { id: "bonding-primer-5l", categoryId: "primers", category: "PRIMER", name: "Bonding Primer", pack: "5 L pack", description: "Bonding primer for compatible coating applications.", price: 2000, image: "images/product-bonding-primer-5l.jpg" },
+  { id: "moisture-barrier-5l", categoryId: "primers", category: "MOISTURE BARRIER", name: "Moisture Barrier", pack: "5 L pack", description: "Moisture-control coating. Confirm substrate suitability with our team.", price: 2000, image: "images/product-moisture-barrier-5l.jpg" },
+  { id: "epoxy-base-coat-5l", categoryId: "primers", category: "BASE COAT", name: "Epoxy Base Coat", pack: "5 L pack", description: "Base coat for compatible epoxy flooring systems.", price: 2000, image: "images/product-epoxy-base-coat-5l.jpg" },
 
-  { id: "metallic-pigment-1kg", categoryId: "pigments", category: "PIGMENT", name: "Metallic Epoxy Pigment", pack: "1 kg pack", description: "Metallic colour pigment for decorative epoxy finishes.", price: null, image: "images/product-metallic-pigment-1kg.jpg" },
-  { id: "epoxy-colour-paste-500g", categoryId: "pigments", category: "COLOUR PASTE", name: "Epoxy Colour Paste", pack: "500 g pack", description: "Colour paste for compatible epoxy applications.", price: null, image: "images/product-epoxy-colour-paste-500g.jpg" },
-  { id: "epoxy-glitter-500g", categoryId: "pigments", category: "DECORATIVE MATERIAL", name: "Epoxy Glitter", pack: "500 g pack", description: "Decorative glitter for suitable resin finishes.", price: null, image: "images/product-epoxy-glitter-500g.jpg" },
-  { id: "terrazzo-flakes-2kg", categoryId: "pigments", category: "TERRAZZO FLAKES", name: "Terrazzo Flakes", pack: "2 kg pack", description: "Decorative flakes for epoxy flake flooring systems.", price: null, image: "images/product-terrazzo-flakes-2kg.jpg" },
+  { id: "metallic-pigment-1kg", categoryId: "pigments", category: "PIGMENT", name: "Metallic Epoxy Pigment", pack: "1 kg pack", description: "Metallic colour pigment for decorative epoxy finishes.", price: 1350, image: "images/product-metallic-pigment-1kg.jpg" },
+  { id: "epoxy-colour-paste-500g", categoryId: "pigments", category: "COLOUR PASTE", name: "Epoxy Colour Paste", pack: "500 g pack", description: "Colour paste for compatible epoxy applications.", price: 720, image: "images/product-epoxy-colour-paste-500g.jpg" },
+  { id: "epoxy-glitter-500g", categoryId: "pigments", category: "DECORATIVE MATERIAL", name: "Epoxy Glitter", pack: "500 g pack", description: "Decorative glitter for suitable resin finishes.", price: 900, image: "images/product-epoxy-glitter-500g.jpg" },
+  { id: "terrazzo-flakes-2kg", categoryId: "pigments", category: "TERRAZZO FLAKES", name: "Terrazzo Flakes", pack: "2 kg pack", description: "Decorative flakes for epoxy flake flooring systems.", price: 1800, image: "images/product-terrazzo-flakes-2kg.jpg" },
 
-  { id: "quartz-sand-25kg", categoryId: "aggregates", category: "AGGREGATE", name: "Quartz Sand", pack: "25 kg bag", description: "Quartz aggregate for compatible resin flooring systems.", price: null, image: "images/product-quartz-sand-25kg.jpg" },
-  { id: "silica-sand-25kg", categoryId: "aggregates", category: "AGGREGATE", name: "Silica Sand", pack: "25 kg bag", description: "Silica sand for suitable epoxy flooring applications.", price: null, image: "images/product-silica-sand-25kg.jpg" },
-  { id: "anti-slip-aggregate-5kg", categoryId: "aggregates", category: "ANTI-SLIP AGGREGATE", name: "Anti-Slip Aggregate", pack: "5 kg pack", description: "Aggregate used to create textured, slip-resistant surfaces.", price: null, image: "images/product-anti-slip-aggregate-5kg.jpg" },
-  { id: "epoxy-filler-5kg", categoryId: "aggregates", category: "EPOXY FILLER", name: "Epoxy Filler", pack: "5 kg pack", description: "Filler for compatible epoxy repair and preparation work.", price: null, image: "images/product-epoxy-filler-5kg.jpg" },
+  { id: "quartz-sand-25kg", categoryId: "aggregates", category: "AGGREGATE", name: "Quartz Sand", pack: "25 kg bag", description: "Quartz aggregate for compatible resin flooring systems.", price: 2250, image: "images/product-quartz-sand-25kg.jpg" },
+  { id: "silica-sand-25kg", categoryId: "aggregates", category: "AGGREGATE", name: "Silica Sand", pack: "25 kg bag", description: "Silica sand for suitable epoxy flooring applications.", price: 1350, image: "images/product-silica-sand-25kg.jpg" },
+  { id: "anti-slip-aggregate-5kg", categoryId: "aggregates", category: "ANTI-SLIP AGGREGATE", name: "Anti-Slip Aggregate", pack: "5 kg pack", description: "Aggregate used to create textured, slip-resistant surfaces.", price: 1350, image: "images/product-anti-slip-aggregate-5kg.jpg" },
+  { id: "epoxy-filler-5kg", categoryId: "aggregates", category: "EPOXY FILLER", name: "Epoxy Filler", pack: "5 kg pack", description: "Filler for compatible epoxy repair and preparation work.", price: 2250, image: "images/product-epoxy-filler-5kg.jpg" },
 
-  { id: "clear-epoxy-topcoat-5l", categoryId: "topcoats", category: "CLEAR TOPCOAT", name: "Clear Epoxy Topcoat", pack: "5 L pack", description: "Clear protective finish for compatible epoxy systems.", price: null, image: "images/product-clear-epoxy-topcoat-5l.jpg" },
-  { id: "epoxy-sealer-5l", categoryId: "topcoats", category: "SEALER", name: "Epoxy Sealer", pack: "5 L pack", description: "Sealer for suitable flooring and coating systems.", price: null, image: "images/product-epoxy-sealer-5l.jpg" },
-  { id: "polyurethane-topcoat-5l", categoryId: "topcoats", category: "POLYURETHANE", name: "Polyurethane Topcoat", pack: "5 L pack", description: "Protective polyurethane coating. Confirm compatibility before use.", price: null, image: "images/product-polyurethane-topcoat-5l.jpg" },
-  { id: "protective-clear-coat-5l", categoryId: "topcoats", category: "PROTECTIVE COATING", name: "Protective Clear Coat", pack: "5 L pack", description: "Clear protective coating for compatible surfaces.", price: null, image: "images/product-protective-clear-coat-5l.jpg" },
+  { id: "clear-epoxy-topcoat-5l", categoryId: "topcoats", category: "CLEAR TOPCOAT", name: "Clear Epoxy Topcoat", pack: "5 L pack", description: "Clear protective finish for compatible epoxy systems.", price: 2500, image: "images/product-clear-epoxy-topcoat-5l.jpg" },
+  { id: "epoxy-sealer-5l", categoryId: "topcoats", category: "SEALER", name: "Epoxy Sealer", pack: "5 L pack", description: "Sealer for suitable flooring and coating systems.", price: 1500, image: "images/product-epoxy-sealer-5l.jpg" },
+  { id: "polyurethane-topcoat-5l", categoryId: "topcoats", category: "POLYURETHANE", name: "Polyurethane Topcoat", pack: "5 L pack", description: "Protective polyurethane coating. Confirm compatibility before use.", price: 1750, image: "images/product-polyurethane-topcoat-5l.jpg" },
+  { id: "protective-clear-coat-5l", categoryId: "topcoats", category: "PROTECTIVE COATING", name: "Protective Clear Coat", pack: "5 L pack", description: "Clear protective coating for compatible surfaces.", price: 2500, image: "images/product-protective-clear-coat-5l.jpg" },
 
-  { id: "epoxy-roller-9in", categoryId: "tools", category: "APPLICATION TOOL", name: "Epoxy Roller", pack: "9 inch roller", description: "Roller for suitable epoxy application work.", price: null, image: "images/product-epoxy-roller-9in.jpg" },
-  { id: "notched-squeegee", categoryId: "tools", category: "APPLICATION TOOL", name: "Notched Squeegee", pack: "Single tool", description: "Squeegee for spreading suitable self-levelling materials.", price: null, image: "images/product-notched-squeegee.jpg" },
-  { id: "steel-trowel", categoryId: "tools", category: "APPLICATION TOOL", name: "Steel Finishing Trowel", pack: "Single tool", description: "Trowel for spreading and finishing suitable materials.", price: null, image: "images/product-steel-finishing-trowel.jpg" },
-  { id: "mixing-paddle", categoryId: "tools", category: "MIXING TOOL", name: "Epoxy Mixing Paddle", pack: "Single tool", description: "Mixing paddle for compatible drill mixers.", price: null, image: "images/product-epoxy-mixing-paddle.jpg" },
-  { id: "measuring-bucket-20l", categoryId: "tools", category: "MIXING ACCESSORY", name: "Measuring / Mixing Bucket", pack: "20 L bucket", description: "Bucket for measuring and mixing materials.", price: null, image: "images/product-mixing-bucket-20l.jpg" }
+  { id: "epoxy-roller-9in", categoryId: "tools", category: "APPLICATION TOOL", name: "Epoxy Roller", pack: "9 inch roller", description: "Roller for suitable epoxy application work.", price: 2300, image: "images/product-epoxy-roller-9in.jpg" },
+  { id: "notched-squeegee", categoryId: "tools", category: "APPLICATION TOOL", name: "Notched Squeegee", pack: "Single tool", description: "Squeegee for spreading suitable self-levelling materials.", price: 2500, image: "images/product-notched-squeegee.jpg" },
+  { id: "steel-trowel", categoryId: "tools", category: "APPLICATION TOOL", name: "Steel Finishing Trowel", pack: "Single tool", description: "Trowel for spreading and finishing suitable materials.", price: 1350, image: "images/product-steel-finishing-trowel.jpg" },
+  { id: "mixing-paddle", categoryId: "tools", category: "MIXING TOOL", name: "Epoxy Mixing Paddle", pack: "Single tool", description: "Mixing paddle for compatible drill mixers.", price: 1350, image: "images/product-epoxy-mixing-paddle.jpg" },
+  { id: "measuring-bucket-20l", categoryId: "tools", category: "MIXING ACCESSORY", name: "Measuring / Mixing Bucket", pack: "20 L bucket", description: "Bucket for measuring and mixing materials.", price: 450, image: "images/product-mixing-bucket-20l.jpg" }
 ];
 
 const money = amount => new Intl.NumberFormat("en-KE", {
@@ -284,12 +291,8 @@ function renderCart() {
     const row = document.createElement("div");
     row.className = "cart-row shop-cart-row";
 
-    // Product thumbnail in the cart, using the same image as the Shop listing.
-    const image = makeImage(
-      product.image,
-      `${product.name} ${product.pack}`,
-      "shop-cart-product-image"
-    );
+    // Cart uses the same product image as the Shop listing.
+    const image = makeImage(product.image, `${product.name} ${product.pack}`, "shop-cart-product-image");
 
     const info = document.createElement("div");
     info.className = "shop-cart-product-info";
