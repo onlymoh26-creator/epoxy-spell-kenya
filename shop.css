@@ -79,8 +79,42 @@
 }
 .shop-delivery-note { margin: 0 0 15px; }
 .shop-form-note { margin: 14px 0 0; }
-.shop-cart-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+
+/* CART: product thumbnail, details, quantity controls and line amount */
+.shop-cart-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 15px;
+}
+.shop-cart-product-image {
+  display: block;
+  width: 88px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, #f6f2e9, #e8e0d0);
+}
+.shop-cart-product-image.image-not-uploaded {
+  object-fit: contain;
+}
+.shop-cart-product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+}
+.shop-cart-product-info strong { line-height: 1.4; }
+.shop-cart-product-info small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
 .shop-cart-line-total { white-space: nowrap; }
+
 .shop-checkout-layout { grid-template-columns: .85fr 1.15fr; }
 .shop-checkout-layout .invoice-panel { min-width: 0; }
 .checkout-warning p { color: var(--muted); line-height: 1.7; }
@@ -241,8 +275,11 @@
   .shop-product-card .product-card-content { min-height: 330px; padding: 12px; }
   .shop-product-card .product-card-content > p:not(.product-category) { min-height: 66px; font-size: 11px; }
   .shop-product-card .product-price { font-size: 14px; }
-  .shop-cart-row { grid-template-columns: 1fr; gap: 10px; }
-  .shop-cart-line-total { text-align: right; }
+  .shop-cart-row { grid-template-columns: 76px minmax(0, 1fr); gap: 11px; }
+  .shop-cart-product-image { width: 76px; height: 76px; grid-row: span 2; }
+  .shop-cart-product-info { align-self: end; }
+  .shop-cart-row .quantity-control { grid-column: 2; justify-self: start; }
+  .shop-cart-line-total { grid-column: 2; text-align: left; }
   .shop-checkout-layout { grid-template-columns: 1fr; }
   .shop-invoice-header { flex-direction: column; }
   .shop-invoice-number { width: 100%; display: grid; grid-template-columns: 1fr 1fr; text-align: left; column-gap: 10px; }
