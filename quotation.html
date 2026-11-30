@@ -7,7 +7,6 @@
   <meta name="theme-color" content="#050505">
 
   <title>Flooring Quotation | Epoxy Spell Kenya</title>
-
   <meta name="description" content="Request an epoxy flooring quotation from Epoxy Spell Kenya.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,8 +17,12 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    /* INVOICE HEADER */
+    /* ENSURE HIDDEN ELEMENTS STAY HIDDEN */
+    [hidden] {
+      display: none !important;
+    }
 
+    /* INVOICE HEADER */
     .quotation-invoice .invoice-top {
       display: block !important;
       width: 100% !important;
@@ -96,7 +99,6 @@
     }
 
     /* GRAND TOTAL AND PAYMENT STAMP */
-
     .quotation-invoice .invoice-grand-total {
       display: grid !important;
       grid-template-columns: minmax(0, 1fr) auto !important;
@@ -163,7 +165,6 @@
     }
 
     /* TERMS */
-
     .quotation-invoice .invoice-terms {
       margin: 15px 0 10px !important;
       padding: 11px !important;
@@ -183,6 +184,32 @@
       color: #262626 !important;
       font-size: 10px !important;
       line-height: 1.5 !important;
+    }
+
+    /* QUOTATION ACTION BUTTONS */
+    .quotation-actions {
+      margin-top: 20px;
+      padding: 18px;
+      border: 1px solid #e4e0d8;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .quotation-actions p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .quotation-actions button {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .quotation-actions button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
     }
 
     @media screen and (max-width: 380px) {
@@ -211,8 +238,7 @@
       }
     }
 
-    /* A4 PRINT - PRESERVE ORIGINAL INVOICE APPEARANCE */
-
+    /* A4 PRINT */
     @page {
       size: A4 portrait;
       margin: 8mm;
@@ -238,13 +264,12 @@
         visibility: visible !important;
       }
 
-      /* Hide website elements, but retain invoice contents */
-
       .site-header,
       .page-hero,
       .quotation-layout,
       .site-footer,
       .floating-whatsapp,
+      .quotation-actions,
       .quotation-invoice-actions,
       .quotation-status {
         display: none !important;
@@ -257,11 +282,6 @@
         margin: 0 !important;
         padding: 0 !important;
       }
-
-      /*
-        Cancel the old absolute positioning from styles.css.
-        Keep the original invoice padding, fonts, spacing and proportions.
-      */
 
       .quotation-invoice,
       .quotation-invoice.invoice-document {
@@ -284,8 +304,6 @@
 
         box-sizing: border-box !important;
         overflow: visible !important;
-
-        /* Do not shrink the original invoice typography */
         font-family: "Inter", sans-serif !important;
 
         page-break-before: auto !important;
@@ -296,14 +314,10 @@
         break-inside: auto !important;
       }
 
-      /* Preserve the original logo size */
-
       .quotation-invoice img.invoice-logo {
         width: 100px !important;
         height: 75px !important;
       }
-
-      /* Keep the total and stamp together on the right */
 
       .quotation-invoice .invoice-grand-total {
         display: grid !important;
@@ -502,6 +516,42 @@
           selected materials. Final site requirements may need
           confirmation before installation.
         </p>
+
+        <!-- ACTIONS SHOWN AFTER INVOICE GENERATION -->
+        <div class="quotation-actions" id="quotationActions" hidden>
+
+          <p id="quotationSaveStatus" role="status">
+            Saving your invoice online...
+          </p>
+
+          <button
+            type="button"
+            class="btn btn-gold"
+            id="viewOnlineQuotation"
+            disabled
+          >
+            VIEW INVOICE ONLINE
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-outline-dark"
+            id="shareQuotation"
+            disabled
+          >
+            SHARE VIA WHATSAPP
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-gold"
+            id="printQuotation"
+            disabled
+          >
+            PRINT / SAVE PDF
+          </button>
+
+        </div>
       </aside>
 
     </div>
@@ -597,16 +647,6 @@
         <strong>Official WhatsApp:</strong>
         <a href="https://wa.me/254734055529">0734055529</a>
       </p>
-
-      <div class="quotation-invoice-actions">
-        <button type="button" class="btn btn-gold" id="printQuotation">
-          PRINT / SAVE PDF
-        </button>
-
-        <button type="button" class="btn btn-outline-dark" id="shareQuotation">
-          SHARE VIA WHATSAPP
-        </button>
-      </div>
 
       <p class="quotation-status" id="quotationStatus" hidden></p>
 
