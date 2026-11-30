@@ -3,59 +3,27 @@
 /*
   EPOXY SPELL KENYA SHOP
   Product photos are stored in the images/ folder.
-  Products without a confirmed selling price are enquiry-only and cannot
-  be added to the cart until a price is entered below.
+  Products without a confirmed selling price are enquiry-only.
 */
 
 const WHATSAPP_NUMBER = "254734055529";
 const CART_KEY = "epoxySpellCartV1";
 
 const CATEGORIES = [
-  {
-    id: "resin",
-    name: "Epoxy Resin & Hardener",
-    description: "Resins, hardeners and self-levelling systems.",
-    image: "images/shop-category-resin.jpg"
-  },
-  {
-    id: "primers",
-    name: "Primers & Base Coats",
-    description: "Epoxy primers, bonding primers and moisture barriers.",
-    image: "images/shop-category-primers.jpg"
-  },
-  {
-    id: "pigments",
-    name: "Pigments & Decorative Materials",
-    description: "Metallic pigments, colour pastes, glitter and terrazzo flakes.",
-    image: "images/shop-category-pigments.jpg"
-  },
-  {
-    id: "aggregates",
-    name: "Aggregates & Fillers",
-    description: "Quartz sand, silica sand, anti-slip aggregates and epoxy fillers.",
-    image: "images/shop-category-aggregates.jpg"
-  },
-  {
-    id: "topcoats",
-    name: "Topcoats & Protective Coatings",
-    description: "Clear coats, sealers, polyurethane and specialised coatings.",
-    image: "images/shop-category-topcoats.jpg"
-  },
-  {
-    id: "tools",
-    name: "Epoxy Application Tools",
-    description: "Rollers, squeegees, trowels, mixing tools and buckets.",
-    image: "images/shop-category-tools.jpg"
-  }
+  { id: "resin", name: "Epoxy Resin & Hardener", description: "Resins, hardeners and self-levelling systems.", image: "images/shop-category-resin.jpg" },
+  { id: "primers", name: "Primers & Base Coats", description: "Epoxy primers, bonding primers and moisture barriers.", image: "images/shop-category-primers.jpg" },
+  { id: "pigments", name: "Pigments & Decorative Materials", description: "Metallic pigments, colour pastes, glitter and terrazzo flakes.", image: "images/shop-category-pigments.jpg" },
+  { id: "aggregates", name: "Aggregates & Fillers", description: "Quartz sand, silica sand, anti-slip aggregates and epoxy fillers.", image: "images/shop-category-aggregates.jpg" },
+  { id: "topcoats", name: "Topcoats & Protective Coatings", description: "Clear coats, sealers, polyurethane and specialised coatings.", image: "images/shop-category-topcoats.jpg" },
+  { id: "tools", name: "Epoxy Application Tools", description: "Rollers, squeegees, trowels, mixing tools and buckets.", image: "images/shop-category-tools.jpg" }
 ];
 
 /*
-  PRICE NOTES:
-  - Resin 20 L: KSh 4,500 (existing supplied flooring quotation rate)
-  - Resin 10 L: KSh 2,250 (confirmed)
-  - Resin 5 L: KSh 1,100 (confirmed)
-  - Hardener and terrazzo flakes are enquiry-only until their Shop prices
-    are confirmed. Other listed items are also enquiry-only.
+  Shop prices:
+  Resin 20 L = KSh 4,500
+  Resin 10 L = KSh 2,250
+  Resin 5 L = KSh 1,100
+  Other products remain enquiry-only until their Shop prices are confirmed.
 */
 const PRODUCTS = [
   { id: "epoxy-resin-20l", categoryId: "resin", category: "EPOXY RESIN", name: "Epoxy Resin", pack: "20 L bucket", description: "Epoxy resin supplied in a 20-litre bucket.", price: 4500, image: "images/product-epoxy-resin-20l.jpg" },
@@ -87,7 +55,7 @@ const PRODUCTS = [
   { id: "epoxy-roller-9in", categoryId: "tools", category: "APPLICATION TOOL", name: "Epoxy Roller", pack: "9 inch roller", description: "Roller for suitable epoxy application work.", price: null, image: "images/product-epoxy-roller-9in.jpg" },
   { id: "notched-squeegee", categoryId: "tools", category: "APPLICATION TOOL", name: "Notched Squeegee", pack: "Single tool", description: "Squeegee for spreading suitable self-levelling materials.", price: null, image: "images/product-notched-squeegee.jpg" },
   { id: "steel-trowel", categoryId: "tools", category: "APPLICATION TOOL", name: "Steel Finishing Trowel", pack: "Single tool", description: "Trowel for spreading and finishing suitable materials.", price: null, image: "images/product-steel-finishing-trowel.jpg" },
-  { id: "mixing-paddle", categoryId: "MIXING TOOL", name: "Epoxy Mixing Paddle", pack: "Single tool", description: "Mixing paddle for compatible drill mixers.", price: null, image: "images/product-epoxy-mixing-paddle.jpg", categoryId: "tools" },
+  { id: "mixing-paddle", categoryId: "tools", category: "MIXING TOOL", name: "Epoxy Mixing Paddle", pack: "Single tool", description: "Mixing paddle for compatible drill mixers.", price: null, image: "images/product-epoxy-mixing-paddle.jpg" },
   { id: "measuring-bucket-20l", categoryId: "tools", category: "MIXING ACCESSORY", name: "Measuring / Mixing Bucket", pack: "20 L bucket", description: "Bucket for measuring and mixing materials.", price: null, image: "images/product-mixing-bucket-20l.jpg" }
 ];
 
@@ -138,13 +106,10 @@ function addToCart(productId) {
 
   const cart = readCart();
   const existing = cart.find(item => item.id === productId);
-  if (existing) {
-    existing.quantity = Math.min(99, existing.quantity + 1);
-  } else {
-    cart.push({ id: productId, quantity: 1 });
-  }
-  saveCart(cart);
+  if (existing) existing.quantity = Math.min(99, existing.quantity + 1);
+  else cart.push({ id: productId, quantity: 1 });
 
+  saveCart(cart);
   const status = document.getElementById("shopStatus");
   if (status) status.textContent = `${product.name} (${product.pack}) added to your cart.`;
 }
@@ -282,7 +247,7 @@ function changeQuantity(id, delta) {
   const cart = readCart();
   const item = cart.find(entry => entry.id === id);
   if (!item) return;
-  item.quantity += delta;
+  item.quantity = Math.min(99, item.quantity + delta);
   saveCart(cart.filter(entry => entry.quantity > 0));
 }
 
@@ -319,13 +284,25 @@ function renderCart() {
     const row = document.createElement("div");
     row.className = "cart-row shop-cart-row";
 
+    // Product thumbnail in the cart, using the same image as the Shop listing.
+    const image = makeImage(
+      product.image,
+      `${product.name} ${product.pack}`,
+      "shop-cart-product-image"
+    );
+
     const info = document.createElement("div");
+    info.className = "shop-cart-product-info";
+
     const name = document.createElement("strong");
     name.textContent = product.name;
+
     const pack = document.createElement("small");
     pack.textContent = product.pack;
+
     const unit = document.createElement("small");
     unit.textContent = `${money(product.price)} each`;
+
     info.append(name, pack, unit);
 
     const controls = document.createElement("div");
@@ -358,7 +335,7 @@ function renderCart() {
     lineTotal.className = "shop-cart-line-total";
     lineTotal.textContent = money(product.price * item.quantity);
 
-    row.append(info, controls, lineTotal);
+    row.append(image, info, controls, lineTotal);
     container.appendChild(row);
   });
 }
@@ -366,18 +343,12 @@ function renderCart() {
 document.getElementById("clearCart")?.addEventListener("click", () => saveCart([]));
 
 document.getElementById("checkoutButton")?.addEventListener("click", () => {
-  if (readCart().length && cartTotal() > 0) {
-    window.location.href = "checkout.html";
-  }
+  if (readCart().length && cartTotal() > 0) window.location.href = "checkout.html";
 });
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[character]));
 }
 
@@ -391,11 +362,8 @@ function generateInvoice(event) {
     const product = productById(item.id);
     if (!product || !Number.isFinite(product.price)) return null;
     return {
-      name: product.name,
-      pack: product.pack,
-      quantity: item.quantity,
-      price: product.price,
-      total: product.price * item.quantity
+      name: product.name, pack: product.pack, quantity: item.quantity,
+      price: product.price, total: product.price * item.quantity
     };
   }).filter(Boolean);
 
@@ -403,9 +371,7 @@ function generateInvoice(event) {
   const panel = document.getElementById("invoicePanel");
 
   if (!items.length || total <= 0 || !panel) {
-    if (panel) {
-      panel.innerHTML = `<div class="invoice-empty"><h2>Your cart is empty</h2><p>Add priced products to your cart before generating an invoice.</p><a class="text-link" href="shop.html">RETURN TO SHOP →</a></div>`;
-    }
+    if (panel) panel.innerHTML = `<div class="invoice-empty"><h2>Your cart is empty</h2><p>Add priced products to your cart before generating an invoice.</p><a class="text-link" href="shop.html">RETURN TO SHOP →</a></div>`;
     return;
   }
 
@@ -419,11 +385,7 @@ function generateInvoice(event) {
   };
 
   const now = new Date();
-  const datePart = [
-    now.getFullYear(),
-    String(now.getMonth() + 1).padStart(2, "0"),
-    String(now.getDate()).padStart(2, "0")
-  ].join("");
+  const datePart = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("");
   const invoiceNumber = `ESK-${datePart}-${String(Math.floor(1000 + Math.random() * 9000))}`;
   const invoiceDate = now.toLocaleDateString("en-KE", { day: "2-digit", month: "long", year: "numeric" });
 
@@ -448,49 +410,31 @@ function generateInvoice(event) {
           </div>
         </div>
         <div class="shop-invoice-number">
-          <small>INVOICE NUMBER</small>
-          <strong>${escapeHTML(invoiceNumber)}</strong>
-          <small>DATE</small>
-          <strong>${escapeHTML(invoiceDate)}</strong>
+          <small>INVOICE NUMBER</small><strong>${escapeHTML(invoiceNumber)}</strong>
+          <small>DATE</small><strong>${escapeHTML(invoiceDate)}</strong>
         </div>
       </header>
-
       <div class="shop-invoice-rule"></div>
-
       <section class="shop-invoice-customer">
         <h3>CUSTOMER DETAILS</h3>
-        <p><strong>${escapeHTML(customer.name)}</strong><br>
-        ${escapeHTML(customer.phone)}
-        ${customer.email ? `<br>${escapeHTML(customer.email)}` : ""}
-        <br>${escapeHTML(customer.location)}
-        ${customer.address ? `<br>${escapeHTML(customer.address)}` : ""}</p>
+        <p><strong>${escapeHTML(customer.name)}</strong><br>${escapeHTML(customer.phone)}${customer.email ? `<br>${escapeHTML(customer.email)}` : ""}<br>${escapeHTML(customer.location)}${customer.address ? `<br>${escapeHTML(customer.address)}` : ""}</p>
       </section>
-
       <div class="invoice-table-wrap shop-invoice-table-wrap">
         <table class="invoice-table shop-invoice-table">
-          <thead>
-            <tr><th>PRODUCT DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>AMOUNT</th></tr>
-          </thead>
+          <thead><tr><th>PRODUCT DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>AMOUNT</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
-
       <div class="shop-invoice-total-row">
         <div class="shop-invoice-total-label">GRAND TOTAL</div>
-        <div class="shop-invoice-total-value">
-          <strong>${money(total)}</strong>
-          <span class="payment-pending-stamp">PAYMENT PENDING</span>
-        </div>
+        <div class="shop-invoice-total-value"><strong>${money(total)}</strong><span class="payment-pending-stamp">PAYMENT PENDING</span></div>
       </div>
-
       <div class="shop-invoice-terms">
         <h3>TERMS &amp; CONDITIONS</h3>
         <p>This is a proforma invoice and not a payment receipt. Product availability, delivery charges and final delivery arrangements are subject to confirmation by Epoxy Spell Kenya.</p>
         <p>Do not send payment to unverified personal numbers. Confirm payment instructions with an authorised representative through the official business WhatsApp number: <strong>0734 055 529</strong>.</p>
       </div>
-
       <p class="shop-invoice-thanks">Thank you for choosing Epoxy Spell Kenya.</p>
-
       <div class="shop-invoice-actions no-print">
         <button type="button" class="btn btn-gold" id="sendOrderWhatsApp">SHARE INVOICE VIA WHATSAPP</button>
         <button type="button" class="btn btn-outline-dark" id="printInvoice">PRINT / SAVE PDF</button>
@@ -500,29 +444,25 @@ function generateInvoice(event) {
 
   const whatsappLines = [
     "Hello Epoxy Spell Kenya, please assist with this order.",
-    `Proforma Invoice: ${invoiceNumber}`,
-    `Date: ${invoiceDate}`,
-    `Customer: ${customer.name}`,
-    `Phone: ${customer.phone}`,
+    `Proforma Invoice: ${invoiceNumber}`, `Date: ${invoiceDate}`,
+    `Customer: ${customer.name}`, `Phone: ${customer.phone}`,
     `Email: ${customer.email || "Not provided"}`,
     `Delivery location: ${customer.location}`,
     `Address / instructions: ${customer.address || "Not provided"}`,
-    "",
-    "ORDER ITEMS:",
+    "", "ORDER ITEMS:",
     ...items.map(item => `${item.name} (${item.pack}) | Qty: ${item.quantity} | Unit: ${money(item.price)} | Amount: ${money(item.total)}`),
-    "",
-    `GRAND TOTAL: ${money(total)}`,
-    "PAYMENT STATUS: PAYMENT PENDING",
-    "",
+    "", `GRAND TOTAL: ${money(total)}`, "PAYMENT STATUS: PAYMENT PENDING", "",
     "Please confirm product availability and delivery arrangements."
   ].join("\n");
 
   document.getElementById("sendOrderWhatsApp")?.addEventListener("click", () => {
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappLines)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappLines)}`, "_blank", "noopener,noreferrer");
   });
 
-  document.getElementById("printInvoice")?.addEventListener("click", () => { document.body.classList.add("shop-checkout-print"); window.print(); });
+  document.getElementById("printInvoice")?.addEventListener("click", () => {
+    document.body.classList.add("shop-checkout-print");
+    window.print();
+  });
 
   panel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
