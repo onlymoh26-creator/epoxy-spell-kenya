@@ -19,19 +19,6 @@ const CATEGORIES = [
   { id: "tools", name: "Epoxy Application Tools", description: "Rollers, squeegees, trowels, mixing tools and buckets.", image: "images/shop-category-tools.jpg" }
 ];
 
-/*
-  OWNER-CONFIRMED PRICES:
-  Epoxy Resin 20 L = KSh 4,500; 10 L = KSh 2,250; 5 L = KSh 1,100
-  Epoxy Hardener 5 L = KSh 1,200
-  Epoxy Primer, Bonding Primer, Moisture Barrier and Base Coat 5 L = KSh 2,000 each
-  Clear Epoxy Topcoat 5 L = KSh 2,500
-  Epoxy Sealer 5 L = KSh 1,500
-  Polyurethane Topcoat 5 L = KSh 1,750
-  Protective Clear Coat 5 L = KSh 2,500
-
-  The remaining prices are provisional catalogue estimates. Check supplier
-  costs and product specifications before accepting customer orders.
-*/
 const PRODUCTS = [
   { id: "epoxy-resin-20l", categoryId: "resin", category: "EPOXY RESIN", name: "Epoxy Resin", pack: "20 L bucket", description: "Epoxy resin supplied in a 20-litre bucket.", price: 4500, image: "images/product-epoxy-resin-20l.jpg" },
   { id: "epoxy-resin-10l", categoryId: "resin", category: "EPOXY RESIN", name: "Epoxy Resin", pack: "10 L bucket", description: "Epoxy resin supplied in a 10-litre bucket.", price: 2250, image: "images/product-epoxy-resin-10l.jpg" },
@@ -66,17 +53,10 @@ const PRODUCTS = [
   { id: "measuring-bucket-20l", categoryId: "tools", category: "MIXING ACCESSORY", name: "Measuring / Mixing Bucket", pack: "20 L bucket", description: "Bucket for measuring and mixing materials.", price: 450, image: "images/product-mixing-bucket-20l.jpg" }
 ];
 
-const money = amount => new Intl.NumberFormat("en-KE", {
-  style: "currency",
-  currency: "KES",
-  maximumFractionDigits: 0
-}).format(Number(amount) || 0);
-
+const money = amount => "KSh " + Number(amount || 0).toLocaleString("en-KE", { maximumFractionDigits: 0 });
 const params = new URLSearchParams(window.location.search);
 const requestedShopCategory = params.get("shopCategory");
-const selectedShopCategory = CATEGORIES.some(category => category.id === requestedShopCategory)
-  ? requestedShopCategory
-  : null;
+const selectedShopCategory = CATEGORIES.some(category => category.id === requestedShopCategory) ? requestedShopCategory : null;
 
 function readCart() {
   try {
@@ -96,9 +76,7 @@ function saveCart(cart) {
   renderCart();
 }
 
-function productById(id) {
-  return PRODUCTS.find(product => product.id === id);
-}
+function productById(id) { return PRODUCTS.find(product => product.id === id); }
 
 function cartTotal(cart = readCart()) {
   return cart.reduce((sum, item) => {
@@ -110,12 +88,10 @@ function cartTotal(cart = readCart()) {
 function addToCart(productId) {
   const product = productById(productId);
   if (!product || !Number.isFinite(product.price)) return;
-
   const cart = readCart();
   const existing = cart.find(item => item.id === productId);
   if (existing) existing.quantity = Math.min(99, existing.quantity + 1);
   else cart.push({ id: productId, quantity: 1 });
-
   saveCart(cart);
   const status = document.getElementById("shopStatus");
   if (status) status.textContent = `${product.name} (${product.pack}) added to your cart.`;
@@ -123,9 +99,7 @@ function addToCart(productId) {
 
 function makeImage(src, alt, className) {
   const image = document.createElement("img");
-  image.src = src;
-  image.alt = alt;
-  image.loading = "lazy";
+  image.src = src; image.alt = alt; image.loading = "lazy";
   if (className) image.className = className;
   image.addEventListener("error", () => {
     image.classList.add("image-not-uploaded");
@@ -139,33 +113,20 @@ function renderCategories() {
   const grid = document.getElementById("categoryGrid");
   if (!grid) return;
   grid.replaceChildren();
-
   CATEGORIES.forEach(category => {
     const card = document.createElement("a");
     card.className = "product-card shop-category-card";
     card.href = `shop.html?shopCategory=${encodeURIComponent(category.id)}`;
-
     const image = makeImage(category.image, category.name, "shop-card-image");
     const content = document.createElement("div");
     content.className = "product-card-content";
-
     const eyebrow = document.createElement("p");
-    eyebrow.className = "product-category";
-    eyebrow.textContent = "SHOP CATEGORY";
-
-    const title = document.createElement("h3");
-    title.textContent = category.name;
-
-    const description = document.createElement("p");
-    description.textContent = category.description;
-
-    const link = document.createElement("span");
-    link.className = "shop-category-link";
-    link.textContent = "VIEW PRODUCTS →";
-
+    eyebrow.className = "product-category"; eyebrow.textContent = "SHOP CATEGORY";
+    const title = document.createElement("h3"); title.textContent = category.name;
+    const description = document.createElement("p"); description.textContent = category.description;
+    const link = document.createElement("span"); link.className = "shop-category-link"; link.textContent = "VIEW PRODUCTS →";
     content.append(eyebrow, title, description, link);
-    card.append(image, content);
-    grid.appendChild(card);
+    card.append(image, content); grid.appendChild(card);
   });
 }
 
@@ -177,13 +138,11 @@ function renderProducts() {
   const description = document.getElementById("selectedCategoryDescription");
   const status = document.getElementById("shopStatus");
   const pending = document.getElementById("cataloguePending");
-
   if (!categoryGrid || !productGrid) return;
 
   if (!selectedShopCategory) {
     if (heading) heading.hidden = true;
-    productGrid.hidden = true;
-    categoryGrid.hidden = false;
+    productGrid.hidden = true; categoryGrid.hidden = false;
     if (pending) pending.hidden = true;
     renderCategories();
     if (status) status.textContent = "Choose one of the six categories to browse its products.";
@@ -192,61 +151,37 @@ function renderProducts() {
 
   const category = CATEGORIES.find(item => item.id === selectedShopCategory);
   const visibleProducts = PRODUCTS.filter(product => product.categoryId === selectedShopCategory);
-
-  categoryGrid.hidden = true;
-  productGrid.hidden = false;
+  categoryGrid.hidden = true; productGrid.hidden = false;
   if (heading) heading.hidden = false;
   if (title) title.textContent = category.name;
   if (description) description.textContent = category.description;
   if (status) status.textContent = `${visibleProducts.length} catalogue items in ${category.name}.`;
   if (pending) pending.hidden = true;
-
   productGrid.replaceChildren();
 
   visibleProducts.forEach(product => {
-    const card = document.createElement("article");
-    card.className = "product-card shop-product-card";
-
+    const card = document.createElement("article"); card.className = "product-card shop-product-card";
     const image = makeImage(product.image, `${product.name} ${product.pack}`, "shop-card-image");
-    const content = document.createElement("div");
-    content.className = "product-card-content";
-
-    const categoryLabel = document.createElement("p");
-    categoryLabel.className = "product-category";
-    categoryLabel.textContent = product.category || category.name;
-
-    const productName = document.createElement("h3");
-    productName.textContent = product.name;
-
-    const pack = document.createElement("p");
-    pack.className = "shop-product-pack";
-    pack.textContent = product.pack;
-
-    const details = document.createElement("p");
-    details.textContent = product.description;
-
-    const price = document.createElement("strong");
-    price.className = "product-price";
+    const content = document.createElement("div"); content.className = "product-card-content";
+    const categoryLabel = document.createElement("p"); categoryLabel.className = "product-category"; categoryLabel.textContent = product.category || category.name;
+    const productName = document.createElement("h3"); productName.textContent = product.name;
+    const pack = document.createElement("p"); pack.className = "shop-product-pack"; pack.textContent = product.pack;
+    const details = document.createElement("p"); details.textContent = product.description;
+    const price = document.createElement("strong"); price.className = "product-price";
     price.textContent = Number.isFinite(product.price) ? money(product.price) : "Price on enquiry";
-
-    const button = document.createElement("button");
-    button.type = "button";
+    const button = document.createElement("button"); button.type = "button";
     if (Number.isFinite(product.price)) {
-      button.className = "btn btn-gold";
-      button.textContent = "ADD TO CART";
+      button.className = "btn btn-gold"; button.textContent = "ADD TO CART";
       button.addEventListener("click", () => addToCart(product.id));
     } else {
-      button.className = "btn btn-outline-dark";
-      button.textContent = "ENQUIRE ON WHATSAPP";
+      button.className = "btn btn-outline-dark"; button.textContent = "ENQUIRE ON WHATSAPP";
       button.addEventListener("click", () => {
         const message = `Hello Epoxy Spell Kenya, please confirm the price and availability of ${product.name} (${product.pack}).`;
         window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
       });
     }
-
     content.append(categoryLabel, productName, pack, details, price, button);
-    card.append(image, content);
-    productGrid.appendChild(card);
+    card.append(image, content); productGrid.appendChild(card);
   });
 }
 
@@ -265,94 +200,65 @@ function renderCart() {
   const checkout = document.getElementById("checkoutButton");
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
   const total = cartTotal(cart);
-
   ["cartCount", "navCartCount"].forEach(id => {
     const element = document.getElementById(id);
     if (element) element.textContent = count;
   });
-
   if (subtotal) subtotal.textContent = money(total);
   if (checkout) checkout.disabled = !cart.length || total <= 0;
   if (!container) return;
-
   container.replaceChildren();
   if (!cart.length) {
-    const empty = document.createElement("p");
-    empty.className = "empty-cart";
-    empty.textContent = "Your cart is currently empty.";
-    container.appendChild(empty);
-    return;
+    const empty = document.createElement("p"); empty.className = "empty-cart";
+    empty.textContent = "Your cart is currently empty."; container.appendChild(empty); return;
   }
-
   cart.forEach(item => {
     const product = productById(item.id);
     if (!product) return;
-
-    const row = document.createElement("div");
-    row.className = "cart-row shop-cart-row";
-
-    // Cart uses the same product image as the Shop listing.
+    const row = document.createElement("div"); row.className = "cart-row shop-cart-row";
     const image = makeImage(product.image, `${product.name} ${product.pack}`, "shop-cart-product-image");
-
-    const info = document.createElement("div");
-    info.className = "shop-cart-product-info";
-
-    const name = document.createElement("strong");
-    name.textContent = product.name;
-
-    const pack = document.createElement("small");
-    pack.textContent = product.pack;
-
-    const unit = document.createElement("small");
-    unit.textContent = `${money(product.price)} each`;
-
+    const info = document.createElement("div"); info.className = "shop-cart-product-info";
+    const name = document.createElement("strong"); name.textContent = product.name;
+    const pack = document.createElement("small"); pack.textContent = product.pack;
+    const unit = document.createElement("small"); unit.textContent = `${money(product.price)} each`;
     info.append(name, pack, unit);
-
-    const controls = document.createElement("div");
-    controls.className = "quantity-control";
-
-    const minus = document.createElement("button");
-    minus.type = "button";
-    minus.textContent = "−";
+    const controls = document.createElement("div"); controls.className = "quantity-control";
+    const minus = document.createElement("button"); minus.type = "button"; minus.textContent = "−";
     minus.setAttribute("aria-label", `Reduce ${product.name} quantity`);
     minus.addEventListener("click", () => changeQuantity(item.id, -1));
-
-    const quantity = document.createElement("span");
-    quantity.textContent = item.quantity;
-
-    const plus = document.createElement("button");
-    plus.type = "button";
-    plus.textContent = "+";
+    const quantity = document.createElement("span"); quantity.textContent = item.quantity;
+    const plus = document.createElement("button"); plus.type = "button"; plus.textContent = "+";
     plus.setAttribute("aria-label", `Increase ${product.name} quantity`);
     plus.addEventListener("click", () => changeQuantity(item.id, 1));
-
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "remove-item";
-    remove.textContent = "Remove";
+    const remove = document.createElement("button"); remove.type = "button"; remove.className = "remove-item"; remove.textContent = "Remove";
     remove.addEventListener("click", () => saveCart(readCart().filter(entry => entry.id !== item.id)));
-
     controls.append(minus, quantity, plus, remove);
-
-    const lineTotal = document.createElement("strong");
-    lineTotal.className = "shop-cart-line-total";
+    const lineTotal = document.createElement("strong"); lineTotal.className = "shop-cart-line-total";
     lineTotal.textContent = money(product.price * item.quantity);
-
-    row.append(image, info, controls, lineTotal);
-    container.appendChild(row);
+    row.append(image, info, controls, lineTotal); container.appendChild(row);
   });
 }
 
 document.getElementById("clearCart")?.addEventListener("click", () => saveCart([]));
-
 document.getElementById("checkoutButton")?.addEventListener("click", () => {
   if (readCart().length && cartTotal() > 0) window.location.href = "checkout.html";
 });
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[character]));
+function createInvoiceReference() {
+  const now = new Date();
+  const date = now.getFullYear() + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0");
+  const time = String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0") + String(now.getSeconds()).padStart(2, "0");
+  return `ESK-${date}-${time}`;
+}
+
+function addShopInvoiceRow(tbody, description, quantity, unitPrice) {
+  const row = document.createElement("tr");
+  const descriptionCell = document.createElement("td"); descriptionCell.textContent = description;
+  const quantityCell = document.createElement("td"); quantityCell.textContent = quantity;
+  const priceCell = document.createElement("td"); priceCell.textContent = money(unitPrice);
+  const amountCell = document.createElement("td"); amountCell.textContent = money(quantity * unitPrice);
+  row.append(descriptionCell, quantityCell, priceCell, amountCell);
+  tbody.appendChild(row);
 }
 
 function generateInvoice(event) {
@@ -364,17 +270,15 @@ function generateInvoice(event) {
   const items = cart.map(item => {
     const product = productById(item.id);
     if (!product || !Number.isFinite(product.price)) return null;
-    return {
-      name: product.name, pack: product.pack, quantity: item.quantity,
-      price: product.price, total: product.price * item.quantity
-    };
+    return { name: product.name, pack: product.pack, quantity: item.quantity, price: product.price };
   }).filter(Boolean);
-
-  const total = items.reduce((sum, item) => sum + item.total, 0);
+  const total = items.reduce((sum, item) => sum + item.quantity * item.price, 0);
   const panel = document.getElementById("invoicePanel");
 
   if (!items.length || total <= 0 || !panel) {
-    if (panel) panel.innerHTML = `<div class="invoice-empty"><h2>Your cart is empty</h2><p>Add priced products to your cart before generating an invoice.</p><a class="text-link" href="shop.html">RETURN TO SHOP →</a></div>`;
+    if (panel) {
+      panel.innerHTML = '<div class="invoice-empty"><h2>Your cart is empty</h2><p>Add priced products to your cart before generating an invoice.</p><a class="text-link" href="shop.html">RETURN TO SHOP →</a></div>';
+    }
     return;
   }
 
@@ -387,87 +291,124 @@ function generateInvoice(event) {
     address: String(data.get("address") || "").trim()
   };
 
-  const now = new Date();
-  const datePart = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("");
-  const invoiceNumber = `ESK-${datePart}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-  const invoiceDate = now.toLocaleDateString("en-KE", { day: "2-digit", month: "long", year: "numeric" });
+  const reference = createInvoiceReference();
+  const invoiceDate = new Date().toLocaleDateString("en-KE", {
+    day: "2-digit", month: "long", year: "numeric"
+  });
 
-  const rows = items.map(item => `
-    <tr>
-      <td><strong>${escapeHTML(item.name)}</strong><small class="invoice-pack">${escapeHTML(item.pack)}</small></td>
-      <td>${item.quantity}</td>
-      <td>${money(item.price)}</td>
-      <td>${money(item.total)}</td>
-    </tr>
-  `).join("");
+  panel.replaceChildren();
 
-  panel.innerHTML = `
-    <article class="invoice-document shop-invoice-document">
-      <header class="shop-invoice-header">
-        <div class="shop-invoice-brand">
-          <img src="images/epoxy-logo.png" alt="Epoxy Spell Kenya logo" class="shop-invoice-logo" onerror="this.style.display='none'">
-          <div>
-            <p class="eyebrow dark-eyebrow">EPOXY SPELL KENYA</p>
-            <h2>PROFORMA INVOICE</h2>
-            <p class="shop-invoice-contact">Kenya &amp; East Africa<br>WhatsApp: 0734 055 529</p>
-          </div>
-        </div>
-        <div class="shop-invoice-number">
-          <small>INVOICE NUMBER</small><strong>${escapeHTML(invoiceNumber)}</strong>
-          <small>DATE</small><strong>${escapeHTML(invoiceDate)}</strong>
-        </div>
-      </header>
-      <div class="shop-invoice-rule"></div>
-      <section class="shop-invoice-customer">
-        <h3>CUSTOMER DETAILS</h3>
-        <p><strong>${escapeHTML(customer.name)}</strong><br>${escapeHTML(customer.phone)}${customer.email ? `<br>${escapeHTML(customer.email)}` : ""}<br>${escapeHTML(customer.location)}${customer.address ? `<br>${escapeHTML(customer.address)}` : ""}</p>
-      </section>
-      <div class="invoice-table-wrap shop-invoice-table-wrap">
-        <table class="invoice-table shop-invoice-table">
-          <thead><tr><th>PRODUCT DESCRIPTION</th><th>QTY</th><th>UNIT PRICE</th><th>AMOUNT</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
+  const invoice = document.createElement("section");
+  invoice.className = "quotation-invoice invoice-document";
+  invoice.id = "shopProformaInvoice";
+
+  invoice.innerHTML = `
+    <div class="invoice-top">
+      <table class="invoice-business-table">
+        <tbody><tr>
+          <td class="invoice-logo-cell">
+            <img src="images/epoxy-logo.png" alt="Epoxy Spell Kenya Logo" class="invoice-logo" width="100" height="75">
+          </td>
+          <td class="invoice-details-cell">
+            <div class="invoice-business-details">
+              <h2>EPOXY SPELL KENYA</h2>
+              <p>WhatsApp: 0734055529</p>
+              <p>Kenya &amp; East Africa</p>
+            </div>
+          </td>
+        </tr></tbody>
+      </table>
+      <h2 class="invoice-title">PROFORMA INVOICE</h2>
+    </div>
+
+    <div class="invoice-meta">
+      <div><small>INVOICE REFERENCE</small><strong id="shopInvoiceReference"></strong></div>
+      <div><small>DATE</small><strong id="shopInvoiceDate"></strong></div>
+    </div>
+
+    <div class="invoice-client-details">
+      <h3>CLIENT DETAILS</h3>
+      <p><strong>Client:</strong> <span id="shopInvoiceCustomer"></span></p>
+      <p><strong>Contact:</strong> <span id="shopInvoicePhone"></span></p>
+      <p><strong>Email:</strong> <span id="shopInvoiceEmail"></span></p>
+      <p><strong>Delivery Location:</strong> <span id="shopInvoiceLocation"></span></p>
+      <p><strong>Delivery Address / Instructions:</strong> <span id="shopInvoiceAddress"></span></p>
+    </div>
+
+    <div class="invoice-table-wrap">
+      <table class="invoice-table">
+        <thead><tr><th>DESCRIPTION</th><th>QUANTITY</th><th>UNIT PRICE</th><th>AMOUNT</th></tr></thead>
+        <tbody id="shopInvoiceItems"></tbody>
+      </table>
+    </div>
+
+    <div class="invoice-grand-total">
+      <span>GRAND TOTAL</span>
+      <div class="invoice-total-right">
+        <strong id="invoiceTotal">KSh 0</strong>
+        <div class="payment-pending-stamp">PAYMENT PENDING</div>
       </div>
-      <div class="shop-invoice-total-row">
-        <div class="shop-invoice-total-label">GRAND TOTAL</div>
-        <div class="shop-invoice-total-value"><strong>${money(total)}</strong><span class="payment-pending-stamp">PAYMENT PENDING</span></div>
-      </div>
-      <div class="shop-invoice-terms">
-        <h3>TERMS &amp; CONDITIONS</h3>
-        <p>This is a proforma invoice and not a payment receipt. Product availability, delivery charges and final delivery arrangements are subject to confirmation by Epoxy Spell Kenya.</p>
-        <p>Do not send payment to unverified personal numbers. Confirm payment instructions with an authorised representative through the official business WhatsApp number: <strong>0734 055 529</strong>.</p>
-      </div>
-      <p class="shop-invoice-thanks">Thank you for choosing Epoxy Spell Kenya.</p>
-      <div class="shop-invoice-actions no-print">
-        <button type="button" class="btn btn-gold" id="sendOrderWhatsApp">SHARE INVOICE VIA WHATSAPP</button>
-        <button type="button" class="btn btn-outline-dark" id="printInvoice">PRINT / SAVE PDF</button>
-      </div>
-    </article>
+    </div>
+
+    <div class="invoice-terms">
+      <h3>TERMS &amp; CONDITIONS</h3>
+      <p>This is a proforma invoice and not a payment receipt. Product availability, delivery charges and final delivery arrangements are subject to confirmation by Epoxy Spell Kenya. Clients are advised to confirm all payment details directly with our authorised agent through our official WhatsApp contact before making any payment.</p>
+    </div>
+
+    <p><strong>Official WhatsApp:</strong> <a href="https://wa.me/254734055529">0734055529</a></p>
+
+    <div class="invoice-actions">
+      <button type="button" class="btn btn-gold" id="printInvoice">PRINT / SAVE PDF</button>
+      <button type="button" class="btn btn-outline-dark" id="sendOrderWhatsApp">SHARE VIA WHATSAPP</button>
+    </div>
+    <p class="invoice-status" id="shopInvoiceStatus" hidden></p>
   `;
 
-  const whatsappLines = [
-    "Hello Epoxy Spell Kenya, please assist with this order.",
-    `Proforma Invoice: ${invoiceNumber}`, `Date: ${invoiceDate}`,
-    `Customer: ${customer.name}`, `Phone: ${customer.phone}`,
+  panel.appendChild(invoice);
+
+  document.getElementById("shopInvoiceReference").textContent = reference;
+  document.getElementById("shopInvoiceDate").textContent = invoiceDate;
+  document.getElementById("shopInvoiceCustomer").textContent = customer.name;
+  document.getElementById("shopInvoicePhone").textContent = customer.phone;
+  document.getElementById("shopInvoiceEmail").textContent = customer.email || "Not provided";
+  document.getElementById("shopInvoiceLocation").textContent = customer.location;
+  document.getElementById("shopInvoiceAddress").textContent = customer.address || "Not provided";
+
+  const invoiceItems = document.getElementById("shopInvoiceItems");
+  items.forEach(item => addShopInvoiceRow(invoiceItems, `${item.name} – ${item.pack}`, item.quantity, item.price));
+  document.getElementById("invoiceTotal").textContent = money(total);
+
+  const whatsappMessage = [
+    "EPOXY SPELL KENYA",
+    "SHOP PROFORMA INVOICE",
+    "",
+    `Reference: ${reference}`,
+    `Date: ${invoiceDate}`,
+    `Client: ${customer.name}`,
+    `Contact: ${customer.phone}`,
     `Email: ${customer.email || "Not provided"}`,
-    `Delivery location: ${customer.location}`,
-    `Address / instructions: ${customer.address || "Not provided"}`,
-    "", "ORDER ITEMS:",
-    ...items.map(item => `${item.name} (${item.pack}) | Qty: ${item.quantity} | Unit: ${money(item.price)} | Amount: ${money(item.total)}`),
-    "", `GRAND TOTAL: ${money(total)}`, "PAYMENT STATUS: PAYMENT PENDING", "",
-    "Please confirm product availability and delivery arrangements."
+    `Delivery Location: ${customer.location}`,
+    `Delivery Address / Instructions: ${customer.address || "Not provided"}`,
+    "",
+    "ORDER ITEMS:",
+    ...items.map(item => `${item.name} – ${item.pack} | Quantity: ${item.quantity} | Unit Price: ${money(item.price)} | Amount: ${money(item.quantity * item.price)}`),
+    "",
+    `GRAND TOTAL: ${money(total)}`,
+    "PAYMENT STATUS: PAYMENT PENDING",
+    "",
+    "This is a proforma invoice, not a payment receipt.",
+    "Please confirm product availability and delivery arrangements.",
+    "Official WhatsApp: 0734055529"
   ].join("\n");
 
-  document.getElementById("sendOrderWhatsApp")?.addEventListener("click", () => {
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappLines)}`, "_blank", "noopener,noreferrer");
+  document.getElementById("sendOrderWhatsApp").addEventListener("click", () => {
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   });
 
-  document.getElementById("printInvoice")?.addEventListener("click", () => {
-    document.body.classList.add("shop-checkout-print");
-    window.print();
-  });
+  document.getElementById("printInvoice").addEventListener("click", () => window.print());
 
-  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  invoice.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 const checkoutForm = document.getElementById("checkoutForm");
@@ -486,6 +427,8 @@ if (checkoutForm) {
   }
 }
 
-/* INITIAL PAGE RENDER */
+const yearElement = document.getElementById("currentYear");
+if (yearElement) yearElement.textContent = new Date().getFullYear();
+
 renderProducts();
 renderCart();
